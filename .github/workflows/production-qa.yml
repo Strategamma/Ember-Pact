@@ -21,7 +21,7 @@ jobs:
       - run: npm ci
       - run: npm run release:online
         env:
-          VITE_ROOM_URL: ${{ vars.VITE_ROOM_URL }}
+          VITE_ROOM_URL: ${{ vars.VITE_ROOM_URL || 'wss://ember-pact-rooms.onrender.com/room' }}
       - run: npx playwright install --with-deps chromium
       - name: Exercise compiled UI
         env:
