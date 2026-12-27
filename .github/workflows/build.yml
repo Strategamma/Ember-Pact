@@ -15,9 +15,9 @@ jobs:
       - run: npm test
         env:
           PACT_PLAYTEST: "1"
-      - run: npm run build
+      - run: npm run release:online
         env:
-          VITE_ROOM_URL: ${{ vars.VITE_ROOM_URL }}
+          VITE_ROOM_URL: ${{ vars.VITE_ROOM_URL || 'wss://ember-pact-rooms.onrender.com/room' }}
       - name: Verify mobile rooms and offline startup
         env:
           ROOM_DB: ':memory:'
