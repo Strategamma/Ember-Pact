@@ -193,3 +193,11 @@ html:not(.reduced-motion) .victory-animate .victory-series{animation:royal-score
  #sheet .victory-series .series-medals i{width:22px}
  #sheet .victory-actions{padding:5px 7px max(5px,env(safe-area-inset-bottom))}
 }
+
+/* The victory shell nearly fills the screen. Fade its outer layers rather
+   than translating the action shelf beyond the visible viewport. Trophy
+   and score reveal animations remain independent. */
+@media(prefers-reduced-motion:no-preference){
+ html:not(.reduced-motion) #sheet.victory-sheet[open],
+ html:not(.reduced-motion) #sheet.victory-sheet[open] #sheet-body{animation:pact-shade .2s ease-out;translate:none}
+}
