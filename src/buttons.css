@@ -1,0 +1,130 @@
+/* Every action, including a newly inserted dialog button, gets a physical
+   face. The piece buttons already render their own geometry. Keep layout,
+   padding, visibility and hit testing with the component that owns them. */
+.table-ready :where(button,summary) {
+  --cap:var(--model-key);
+  --rim:36 36 40 fill / 10px 10px 11px;
+  --fitting:var(--cap) var(--rim) stretch;
+  --surface:transparent;
+  --edge:transparent;
+  --depth:0 2px 3px #0005;
+}
+.table-ready :where(button,summary):not(.die[data-material],#learn-swap,#learn-place){
+  /* Page skins have ID-specific background shorthands, including :active.
+     Override only the paint layer so those rules cannot erase a fitting. */
+  background:var(--surface)!important;
+  border-image:var(--fitting)!important;
+  border-color:var(--edge)!important;
+  box-shadow:var(--depth)!important;
+  clip-path:none!important;
+  text-shadow:0 1px 2px #001319;
+}
+.table-ready :where(button,summary):is(.primary,.book-primary,#camera-done,#start-solo,#start-duel,#help-next){
+  --plate:var(--model-jade)
+}
+.table-ready :is(.home-play,.home-secondary button,.mode-pick,.primary,.book-primary,
+  #start-duel,#start-solo,#room-join,#room-create,#room-blue,#invite-room,#room-resume,#settings-records,#app-info,#result-records,#check-build,#room-options,#match-history,#help-next,#help-back,
+  #rematch,#results-home,#camera-done,#save-name,#replay-tips,#exit-confirm,#discard-item,#confirm-new,#leave-room){
+  --fitting:var(--plate,var(--model-brass)) 46 56 50 fill / 13px 15px 15px stretch;
+  --depth:none;
+  color:#fff4d4!important;
+}
+.table-ready :is(.mode-pick,.home-play,.home-secondary button){
+  --fitting:var(--plate,var(--model-brass)) 46 56 50 fill / 15px 18px 17px stretch;
+  filter:drop-shadow(0 5px 4px #0008)
+}
+.table-ready :is(#exit-confirm,#discard-item,#leave-room,#confirm-new){--plate:var(--model-ember)}
+.table-ready :is(.icon,#home-about,#menu,#sheet-back,#lesson-prev,.commit-split #item-details,
+  #undo-split,#tip-meaning,#got-tip,#map-cancel,.active-rune){
+  --surface:var(--metal,var(--model-stud)) center/contain no-repeat;
+  --depth:none;
+  --fitting:none;
+  color:#fff2cc!important;
+}
+.table-ready #app #map-actions #map-confirm{--fitting:var(--model-jade) 46 56 50 fill / 10px 9px 12px stretch;padding:6px;font-size:13px;overflow-wrap:normal}
+.table-ready #map-cancel{--metal:var(--model-cancel)}
+.table-ready #sheet .sheet-head .icon{padding:0;width:44px;height:44px}
+.table-ready #app :is(.icon,.board-strip button,.camera-controls summary,button.primary,.project-choices button)::before{display:none}
+.table-ready #app #control-panel #table-tools :is(button,summary){
+  --depth:none;--rim:36 36 40 fill / 7px 7px 8px;
+  color:#fff5d7
+}
+.table-ready #app #table-tools .camera-controls[open] button:not(#orbit-mode,#camera-done){
+  flex-direction:column;gap:1px;min-height:50px;padding:4px 1px 6px
+}
+.table-ready #app #table-tools .camera-controls[open] button small{line-height:1.1}
+.table-ready :is([role=tab],.pool-tab,#live-move,.decree-strip,.player,.region,.land-line,.move-row,
+  [data-project],[data-inspect],[data-hex],.spell summary){
+  --cap:var(--model-slate);
+  --rim:36 36 40 fill / 7px 7px 8px;
+  --depth:none
+}
+.table-ready #app #hud-top .region{
+  --rim:36 36 40 fill / 6px 7px 7px;
+  --depth:0 2px 3px #0008;
+  border-radius:6px
+}
+.table-ready #app #hud-top .region[data-leader=red]{--cap:var(--model-ruby)}
+.table-ready #app #hud-top .region[data-leader=blue]{--cap:var(--model-sapphire)}
+.table-ready #app #hud-top #regions .region-face::before{
+  content:"";position:absolute;inset:-1px 3px auto;height:2px;
+  background:var(--region);box-shadow:0 1px 4px var(--region);border-radius:2px;
+}
+.table-ready #app #players .active.red,.table-ready #sheet [data-board="0"][aria-pressed=true]{--cap:var(--model-ruby)}
+.table-ready #app #players .active.blue,.table-ready #sheet [data-board="1"][aria-pressed=true]{--cap:var(--model-sapphire)}
+.table-ready #app.paired #dock .pool-tab span{
+  background:none;border:0;box-shadow:none;color:#fff2ce
+}
+.table-ready #app.paired #dock .pool-tab .pile-strength{color:#ffdc8e}
+.table-ready #app.paired #dock .pool.chosen .pool-tab,
+.table-ready :where(button:not(.die)):is([aria-pressed=true],[aria-selected=true]),
+.table-ready details[open]>summary{--cap:var(--model-lit)}
+.table-ready #app #dock [data-project].almost{--cap:var(--model-amber)}
+.table-ready #sheet :is(.journey,.voyage) details>summary{
+  cursor:pointer;padding:12px 14px;min-height:44px;color:#ffedc9
+}
+.table-ready #sheet .spell summary{border-radius:9px}
+.table-ready #sheet button[data-reward-region][aria-pressed=true],
+.table-ready #sheet button[data-hex][aria-pressed=true]{outline:2px solid #93ffce;outline-offset:-2px}
+.table-ready #sheet :is(#save-name,#replay-tips,#resume-game,#exit-stay,#start-learning,#help-back){padding-inline:17px}
+.table-ready #sheet button:not(.die):disabled,.table-ready #app button:not(.die):disabled{
+  filter:saturate(.35);opacity:.58
+}
+@media(hover:hover){
+  .table-ready :is(button:enabled,summary):not(.die):hover{
+    filter:brightness(1.22) drop-shadow(0 2px 2px #00111988)!important;
+    outline-color:#ffda89!important
+  }
+}
+.table-ready :is(button,summary):focus-visible{outline:3px solid #fff1ac!important;outline-offset:-3px!important}
+.table-ready :is(button:enabled,summary):not(.die):active{filter:brightness(.85)!important}
+@media(prefers-reduced-motion:no-preference){
+  html.table-ready:not(.reduced-motion) :is(button:enabled,summary):not(.die):active{
+    translate:0 2px;transition-duration:65ms
+  }
+}
+
+.table-ready #app.paired #dock .pool.chosen .pool-tab span{background:none;color:#fff4d4;border:0;box-shadow:none}
+.table-ready #sheet .sheet-head #sheet-back{flex:0 0 44px;height:44px;place-items:center}
+.table-ready #sheet .sheet-head{align-items:center;gap:8px}
+.table-ready #sheet .sheet-head form{flex:none}
+.table-ready #app #dock .start-toggle{
+  border-image:var(--model-key) 36 36 40 fill / 9px;
+  background:none;box-shadow:none
+}
+.table-ready #app #dock .start-toggle:has(:checked){border-image-source:var(--model-lit)}
+.table-ready #app #dock .start-toggle.suggested:not(:has(:checked)){border-image-source:var(--model-amber)}
+.table-ready #app #dock .echo-choices button[data-echo]{color:#fff2d4;height:auto;text-align:center}
+.table-ready #app #dock .echo-choices button[data-echo]>span{
+  display:block;width:44px;height:44px;margin:auto;background:var(--piece) center/contain no-repeat;
+  color:transparent;text-shadow:none;font-size:0
+}
+.table-ready #app #dock .echo-choices button[data-echo]>span svg{visibility:hidden}
+.table-ready #sheet .mini-board #learn-place{
+  background:var(--model-target) center/contain no-repeat;color:#fcffef;
+  text-shadow:0 1px 2px #001b20;clip-path:none;opacity:1;filter:drop-shadow(0 2px 2px #0009)
+}
+
+.table-ready #app #map-confirm .guide-pin{display:none}
+.table-ready #app #map-confirm .control-icon{flex:none;width:15px;height:15px}
+.table-ready #app #map-actions #map-confirm.guide-target{outline-offset:-4px}

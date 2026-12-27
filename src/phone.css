@@ -1,0 +1,137 @@
+/* Screen-specific live controls. Sprite windows contain illustration only. */
+#app:not([hidden]){
+  --ink:#012428;--cream:#fff7e5;--unit:clamp(44px,5.9dvh,53px);
+  padding:max(0px,env(safe-area-inset-top)) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  background:linear-gradient(#04272b,#001d22);color:var(--cream);gap:0;
+  font-family:ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;
+}
+:root{--pact-art:url('../design/ember-pact/A05-phone-full.png')}
+#app .art{display:block;flex:none;background-image:var(--pact-art);background-repeat:no-repeat;pointer-events:none}
+#app #playfield{border:0;border-radius:0;box-shadow:none}
+#app #hud-top{padding:0 5px 5px;background:#012629;max-height:28dvh}
+#app #hud-top .hud{display:grid;grid-template-columns:1fr 14% 1fr 44px;align-items:center;gap:2px;padding:1px 0;min-height:46px}
+#app #players{display:contents}
+#app #help,#app #hud-top .region-heading,#app #hud-top .sockets{display:none}
+#app #hud-top #menu{grid-column:4;grid-row:1;background:none;font:23px system-ui;filter:none}
+#app #hud-top #players .player{
+  grid-row:1;grid-column:1;display:flex;align-items:center;flex-direction:row;gap:4px;
+  padding:0;container-type:normal;justify-content:space-evenly;overflow:hidden;border:0;
+  box-shadow:none;color:var(--cream);opacity:1;min-height:44px;
+}
+#app #hud-top #players .player.blue{grid-column:3;flex-direction:row-reverse}
+#app #players .art{height:clamp(31px,9vw,43px);border-radius:45%;mask-image:radial-gradient(ellipse,#000 60%,transparent 76%)}
+#app #players .active .art{filter:brightness(1.22)}
+#app #players .player:not(.active) .art{opacity:.78}
+#app #hud-top #players b{font:750 clamp(12px,3.4vw,15px)/1.2 system-ui;min-width:0;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;color:inherit}
+#app #hud-top #players .active b{color:#ffdc88}
+#app #players em{font:900 clamp(21px,6vw,29px)/1 system-ui;font-variant-numeric:tabular-nums;text-shadow:0 2px 2px #0006}
+#round-number{grid-area:1/2;text-align:center;border-inline:1px solid #608084;font:800 10px/1 system-ui;text-transform:uppercase;letter-spacing:.04em}
+#round-number b{display:block;font-size:18px;margin-top:2px}
+#round-number small{color:#ff9c70;font-size:9px}
+#app #hud-top .region-panel{padding:0;margin:0}
+#app #hud-top #regions{display:grid;gap:clamp(3px,1vw,6px)}
+#app #hud-top #regions .region{padding:2px 0 3px;min-height:44px;clip-path:none;border:1px solid #ffffff38;border-top:2px solid var(--region);border-radius:8px;box-shadow:inset 0 2px 3px color-mix(in srgb,var(--region),transparent 54%),0 2px 2px #0009;background:linear-gradient(150deg,#062f33,#00181e)}
+#app #regions .region-face{display:flex;flex-direction:column;align-items:center;gap:0}
+#app #regions .region-face .art{height:clamp(16px,2.9dvh,25px);mask-image:radial-gradient(ellipse,#000 58%,transparent 78%)}
+#app #regions .region-face .region-strength{font:800 14px/1.1 system-ui;color:#fff6e2;letter-spacing:-.4px}
+#app #regions .region-strength span:first-child{color:#ff8168}
+#app #regions .region-strength span:last-child{color:#68caff}
+#app #regions .region-face .region-reward{border:0;font:700 11px/1.15 system-ui;color:#ffe6ae}
+#app #regions .region-reward:before{content:"♛ ";color:#ffc444}
+#app #control-panel{background:radial-gradient(ellipse at top,#074449,#001a20);padding:0 7px 3px}
+#app #control-panel #table-tools{gap:0;align-items:center;padding:3px 0 0;border-top:1px solid #518384;margin-top:4px}
+#app #table-tools .board-strip{grid-template-columns:repeat(3,1fr);gap:0}
+#app #table-tools .camera-controls:not([open]){width:25%}
+#app #control-panel #table-tools .board-strip button,#app #table-tools .camera-controls:not([open]) summary{
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;
+  background:none;box-shadow:none;filter:none;border:none;font:750 12px/1.15 system-ui;color:var(--cream);padding:0;min-height:48px
+}
+#app #table-tools .art{height:clamp(24px,3.7dvh,34px);mask-image:radial-gradient(ellipse,#000 58%,transparent 80%)}
+#app #table-tools details[open] summary{min-height:44px;padding:5px;font:700 12px system-ui}
+#app #table-tools details[open] summary .art{display:none}
+#app #control-panel #dock{gap:2px}
+#app #dock .phase{border:none;background:none;box-shadow:none;text-align:center;align-items:center}
+#app #dock .phase .icon{border:0;box-shadow:none;background:none;filter:none;font:700 22px system-ui}
+#app #dock #tray-content{background:none;box-shadow:none}
+#app #dock button.primary:enabled,#app #map-actions #map-confirm:enabled{
+  background:linear-gradient(#58e787,#0ba551 36%,#027739 80%,#0a994c);color:#fffced;
+  box-shadow:inset 0 2px 3px #c1ffbd,inset 0 -2px 3px #5ce984,0 3px #00482c,0 5px 8px #0008;
+  text-shadow:0 1px 2px #004129;border:1px solid #adffaf;border-radius:25px;
+}
+#app.paired #dock :is(#turn-context,#flow-markers,#coach,#status){display:none}
+#app.paired #dock .phase{grid-template-columns:44px minmax(0,1fr) 44px;padding:0;margin:0;gap:0;min-height:46px}
+#app.paired #dock #tray-toggle{grid-area:1/1;color:#abdcda}
+#app.paired #dock #phase-info{grid-area:1/3}
+#app.paired #dock .phase>div{grid-area:1/2;display:flex;flex-direction:column-reverse;align-items:center}
+#app.paired #dock #game-feedback:not([hidden])+div{display:none}
+#app.paired #dock #instruction{font:850 clamp(18px,5.3vw,23px)/1.09 system-ui;margin:0}
+#app.paired #dock #phase-label{font:600 12px/1.4 system-ui;color:#f4ead8;text-transform:none;letter-spacing:0}
+#app.paired #dock #tray-content{padding:0;max-height:none}
+#app.paired #dock .pools{display:grid;grid-template-columns:1fr;gap:5px;margin:0}
+#app.paired #dock .pools .pool{
+  display:grid;grid-template-columns:44px minmax(0,1fr);padding:3px 4px 5px 0;
+  border-radius:14px;gap:0;align-items:center;background:radial-gradient(ellipse,#07514c,#002b2b);
+  box-shadow:inset 0 4px 9px #001316cc,0 1px #75bfb377;border:1px solid #3c8e83;
+}
+#app.paired #dock .pools .pool:is(.chosen,.drop-here){outline:2px solid #80fed7;outline-offset:-2px;background:#17685b}
+#app.paired #dock .pools .pool .pool-tab{grid-area:1/1;font:850 22px system-ui;width:44px;min-height:44px;border:0;box-shadow:none;background:none;color:var(--cream)}
+#app.paired #dock .pools .pool .dice{display:flex;grid-area:1/2;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:5px clamp(5px,2.5vw,13px);padding:0;overflow:visible}
+#app.paired #dock .pools .pool .dice:is([data-count="5"],[data-count="6"]){--unit:44px;gap:5px 3px}
+#app #dock .dice .die,#app .die:is(.carried,.travelling){
+  display:grid;place-items:center;padding:0;width:var(--unit);height:var(--unit);min-width:44px;min-height:44px;
+  background:linear-gradient(165deg,color-mix(in srgb,var(--die),white 22%),var(--die) 60%,color-mix(in srgb,var(--die),black 18%));
+  border:1px solid #ffffff66;border-radius:11px;box-shadow:inset 0 2px 2px #fff8,inset 0 -3px 3px #0003,0 3px color-mix(in srgb,var(--die),black 44%),0 4px 5px #000a;
+  text-shadow:0 2px 2px #0005;color:white;clip-path:none;touch-action:manipulation;
+}
+#app.paired[data-phase=split] #dock .dice .die{touch-action:none}
+#app #dock .die[data-item=d2]{color:#312116;text-shadow:none}
+#app #dock .dice .die>span,#app .die:is(.carried,.travelling)>span{font:900 25px/1 system-ui;letter-spacing:0}
+#app #dock .dice .die small,#app .die:is(.carried,.travelling) small{display:none}
+#app #dock .dice .die.tile,#app .die:is(.carried,.travelling).tile{width:76px;background:linear-gradient(160deg,#365b82,#101e3c);color:#fff0ca;border-color:#d5b975}
+#app #dock .dice .die.tile>span,#app .die:is(.carried,.travelling).tile>span{font:800 13px/1.1 system-ui}
+#app #dock .die.tile>span:before{content:"✦";display:block;color:#ffc451;font-size:17px}
+#app #dock .dice[data-count="6"] .die.tile{width:54px}
+#app #dock .commit-split{display:grid;grid-template-columns:44px minmax(0,1fr);gap:11px;align-items:center;margin:8px auto 0;width:88%}
+#app #dock .commit-split button{position:static;min-height:44px;padding:0;font:800 19px system-ui;margin:0}
+#app #dock .commit-split button:first-child{border-radius:50%;background:linear-gradient(#245b5e,#092e34);color:#fff9dd;border:1px solid #62968d;font-size:24px;clip-path:none}
+#app #next-picker{display:block;text-align:center;font:600 12px/1.3 system-ui;padding-top:5px;overflow-wrap:anywhere}
+#app.paired #control-panel{max-height:51dvh}
+@media(max-height:710px){
+  #app #regions .region-face .art{height:14px}
+  #app #hud-top .hud{min-height:44px}
+  #app #control-panel #table-tools{margin-top:2px;padding:0}
+  #app #table-tools .art{height:21px}
+  #app.paired #control-panel{max-height:55dvh}
+  #app.paired #dock .pools{gap:3px}
+  #app.paired #dock .pools .pool{padding-block:0 3px}
+}
+@media(min-width:940px),(orientation:landscape) and (min-width:580px){
+  #app.paired #control-panel{max-height:none}
+  #app #control-panel{padding:4px 8px 8px}
+  #app #hud-top{max-height:39dvh}
+  #app #playfield{border-right:1px solid #36696a}
+}
+#app #hud-top button::before,#app #dock .die::before{display:none}
+#app #dock .commit-split button:first-child{min-width:44px}
+#app #dock .dice .die span svg{display:block}
+#app #dock .dice .die[data-face=crate]:not([data-item=d4]):not([data-item=d2]) svg{stroke:white}
+#app #dock .resolve-dice{display:flex;justify-content:safe center;flex-wrap:wrap}
+#app #dock .phase #game-feedback{grid-area:1/1/2/2}
+#app.paired #dock .phase #game-feedback{grid-area:1/2}
+#app #hud-top #regions .region-strength{font-variant-numeric:tabular-nums}
+#app #control-panel #table-tools .board-strip #relics{flex-direction:column;font:750 12px/1.15 system-ui}
+#app #control-panel #table-tools .art{display:block}
+#app #dock .pools .pool .dice{min-height:44px}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.reduced-motion) #app.paired #dock .rolling .die{
+   animation:deal-piece .42s cubic-bezier(.17,.75,.24,1.05) calc(var(--roll-order)*30ms) both;
+ }
+}
+@keyframes deal-piece{
+  0%{opacity:0;transform:perspective(300px) translateY(-14px) rotateX(120deg) rotate(-12deg) scale(.72)}
+  68%{opacity:1;transform:perspective(300px) translateY(2px) rotateX(-12deg) scale(1.05)}
+  100%{opacity:1;transform:none}
+}
+
+#app #players em.live-total{flex:none;display:grid;justify-items:center;line-height:1.02}
+#app #players em.live-total::after{content:attr(data-caption);font:700 9px/1.2 system-ui;color:#daebe6;letter-spacing:.02em}

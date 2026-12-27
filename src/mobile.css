@@ -1,0 +1,223 @@
+/* A single thumb-sized row per mode keeps all four choices visible. */
+#play-shell .play-content{max-width:540px;margin:clamp(12px,5vh,55px) auto 0}
+#play-shell .mode-grid{grid-template-columns:1fr;gap:clamp(8px,1.55dvh,14px);margin-top:clamp(14px,3dvh,28px)}
+#play-shell .mode-pick{
+  --edge:#56b2bc;display:grid;grid-template-columns:clamp(50px,15vw,76px) 1fr 18px;align-items:center;
+  gap:clamp(6px,3vw,16px);min-width:0;padding:clamp(8px,1.75dvh,17px) 13px;text-align:left;border-radius:16px;
+  background:radial-gradient(ellipse at left,color-mix(in srgb,var(--edge),#0c2a2b 70%),transparent 85%),linear-gradient(#12373a,#092326);
+  border:1px solid color-mix(in srgb,var(--edge),#142628 35%);box-shadow:inset 0 1px #fff2,0 3px #041d1d,0 7px 13px #00101159;color:#ffefd1
+}
+#play-shell #play-bot{--edge:#62c5ff}
+#play-shell #play-local{--edge:#ff9079}
+#play-shell #play-online{--edge:#ffc465}
+#play-shell .mode-pick b{font:750 clamp(17px,4.9vw,23px)/1.25 Georgia,serif}
+#play-shell .mode-pick small,#sheet .rival-card small{display:block;margin-top:4px;color:#c3dcd9;font:600 clamp(12px,3vw,14px)/1.35 system-ui}
+#play-shell .mode-pick>i:last-child{font:32px/1 system-ui;color:var(--edge)}
+#play-shell .art,#sheet .rival-card .art{display:block;background-image:var(--pact-art);background-repeat:no-repeat;width:100%;mask-image:radial-gradient(ellipse,#000 52%,transparent 74%)}
+#play-shell .play-footnote,#play-shell .mode-session{margin:14px 0 0;text-align:center;font:500 13px/1.4 system-ui;color:#b5d4cc}
+#sheet .rival-card{display:grid;grid-template-columns:80px 1fr;align-items:center;gap:12px;border:1px solid #638a9d;border-radius:14px;background:linear-gradient(135deg,#154760,#0b2b31);padding:9px}
+#sheet .rival-card b{font:700 22px Georgia;color:#9ddfff}
+#sheet:has(#duel-red) :is(label,p){display:block;margin:12px 0;font:550 14px/1.45 system-ui;color:#c9ded7}
+#sheet :is(#duel-red,#duel-blue){display:block;width:100%;background:#041e22;color:#fff;border-radius:10px;min-height:46px;margin:6px 0;font:600 16px system-ui;padding:9px;border:1px solid #427279}
+#sheet :is(#start-duel,#start-solo){width:100%;min-height:46px;border-radius:12px;clip-path:none;background:linear-gradient(#23bc80,#09684c);border:1px solid #96e6b0;font:800 17px system-ui;color:white}
+#app #control-panel #action-area[inert]{opacity:1}
+#app #live-move i{color:#ffe2ac}
+#app #live-move b::before{content:'● ';font-size:11px}
+#app #live-move.azure b::before{content:'◆ '}
+#app #live-move svg,#app #room-status svg{height:16px;width:16px;vertical-align:middle}
+#app .phase #instruction,#app .phase #phase-label{overflow-wrap:anywhere}
+#app #dock .phase .control-icon{max-width:23px}
+#app #dock #decree-info .decree-strip{min-height:44px;margin:2px 0 4px}
+#app #live-move:not([hidden]){border:0;min-height:34px;padding:2px 7px}
+#app #dock .commit-split{margin:6px auto 0}
+#app #control-panel #table-tools{margin-top:3px;padding-top:2px}
+#app #dock .commit-split .control-icon{width:19px;height:19px}
+#app #dock .commit-split button{font-size:17px}
+#app #dock #next-picker{padding-top:3px;font-size:12px}
+#app #dock #decree-info .decree-strip b{white-space:nowrap}
+#app #dock .dice .die.tile>span{overflow-wrap:anywhere}
+#app #table-tools .board-strip button,#app #table-tools summary{touch-action:manipulation}
+@media (max-width:579px){
+ #app #hud-top{padding-bottom:2px}
+ #app #hud-top #regions .region{padding:1px 0;min-height:46px}
+ #app #regions .region-face .art{height:18px}
+ #app #hud-top .hud{min-height:44px}
+ #app #dock #flow-markers,#app #dock .card-hint:has(+.dock-title),#app #dock:has(#decree-info) .card-hint{display:none}
+ #app #dock .phase #instruction{font-size:clamp(16px,4.8vw,20px)}
+ #app.paired #dock .phase{min-height:44px}
+ #app #dock .project-choices>button{width:clamp(140px,43vw,166px);padding:6px;min-height:114px}
+ #app #dock #status:not(:empty){font-size:12px;line-height:1.3}
+ #app #hud-top:has(#live-move:not([hidden])) #room-status{font-size:11px;line-height:1.25;padding:2px}
+ #app.paired #dock .pools .pool .dice[data-count="6"]{gap:3px}
+ #app #dock .dice[data-count="6"] .die.tile{width:46px}
+ #app #dock .dice[data-count="6"] .die.tile span{font-size:11px}
+ #app #dock #tray-content{padding-block:1px}
+ #app #control-panel #table-tools .art{height:25px}
+ #app #hud-top #players .player{gap:3px}
+}
+@media (max-width:579px) and (max-height:740px){
+ #app #control-panel #table-tools .art{height:21px}
+ #app #control-panel #table-tools .board-strip button,#app #control-panel #table-tools summary{min-height:44px;padding:1px}
+ #app #dock #next-picker{display:none}
+ #app #dock .pools .pool{padding-block:1px 3px}
+ #app #dock .phase #instruction{font-size:16px}
+ #app #hud-top #regions .region-face .art{height:14px}
+ #app #control-panel #dock .pools{gap:3px}
+ #app.paired #control-panel{max-height:56dvh}
+ #app #dock .commit-split{margin-top:5px}
+ #app #dock #decree-info .decree-strip{margin:0 0 3px}
+ #app #hud-top #players .art{height:28px}
+}
+@media (max-width:346px){
+ #app #control-panel{padding-inline:3px}
+ #app.paired #dock .pools .pool .dice[data-count="6"]{gap:1px}
+ #app.paired #dock .pools .pool:has([data-count="6"]){grid-template-columns:40px minmax(0,1fr);padding-right:0}
+ #app #dock .dice[data-count="6"] .die.tile{width:44px}
+ #app #hud-top #players .player b{font-size:11px}
+ #app #hud-top #regions .region[data-leader]::after{height:5px;width:5px;right:2px}
+ #app #hud-top #regions{gap:2px}
+ #play-shell .mode-pick{padding:7px}
+}
+@media (max-height:500px) and (orientation:landscape){
+ #play-shell .mode-grid{grid-template-columns:1fr 1fr}
+ #play-shell .mode-pick{grid-template-columns:40px 1fr 12px;padding:7px;gap:6px}
+ #play-shell .mode-pick b{font-size:16px}
+ #play-shell .mode-pick small{font-size:11px}
+ #play-shell .home-kicker{display:none}
+ #play-shell .play-content{margin-top:4px}
+ #app #hud-top:has(#live-move:not([hidden])){max-height:43dvh}
+}
+#app #control-panel #dock .phase #game-feedback[hidden]{display:none!important}
+#app #control-panel #dock .phase #game-feedback:not([hidden])+div{display:none!important}
+#app #control-panel #dock #effect-path[hidden]{display:none}
+#app #control-panel #dock .phase #game-feedback{overflow-wrap:anywhere}
+@media(max-width:579px){
+ #app #control-panel #dock #status:empty{display:none}
+ #app #control-panel #dock .resolve-dice:empty{display:none}
+ #app #control-panel #dock .resolve-dice{gap:5px;margin:3px auto 6px}
+ #app #control-panel #dock .resolve-dice:has(:nth-child(5)){--unit:44px}
+ #app #control-panel #dock .resolve-dice:has(:nth-child(6)){gap:2px}
+ #app #control-panel #dock .resolve-dice:has(:nth-child(6)) .die.tile{width:55px}
+ #app #control-panel:has(#map-actions:not([hidden])) #dock #coach{display:none}
+ #app[data-mode=duel][data-phase=resolve] #control-panel #dock #coach{display:none}
+ #app[data-mode=duel] #control-panel #dock .dock-title{padding:0 2px;margin-block:2px;font-size:12px}
+ #app[data-mode=duel][data-phase=resolve] #control-panel{max-height:52dvh}
+}
+@media(orientation:landscape) and (max-height:510px){
+ #app:not([hidden]){grid-template-columns:minmax(0,1fr) clamp(286px,43vw,368px);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"island scores" "island console"}
+ #app #hud-top,#app #hud-top:has(#live-move:not([hidden])){max-height:none;padding-bottom:1px}
+ #app #hud-top #players .player{justify-content:center;gap:3px}
+ #app #hud-top #players .art{height:25px}
+ #app #hud-top #players b{font-size:11px}
+ #app #hud-top #players em{font-size:18px}
+ #app #hud-top #regions .region{padding:0;min-height:44px}
+ #app #hud-top #regions .region-face .art{height:14px}
+ #app #hud-top .hud{min-height:44px}
+ #app #hud-top #room-status{font-size:11px;line-height:14px;padding:0}
+ #app #hud-top #live-move:not([hidden]){min-height:26px;padding:0 4px}
+ #app #control-panel:not(:has(details[open])){display:flex;flex-direction:column;gap:0;padding:1px 5px 2px;max-height:none;overflow:hidden}
+ #app #control-panel:not(:has(details[open])) #dock{min-height:0;flex:1;overflow:auto;scrollbar-width:thin;gap:0}
+ #app #control-panel #table-tools{flex:none;padding:0;margin:0}
+ #app #control-panel #table-tools .board-strip button,#app #control-panel #table-tools details:not([open]) summary{min-height:44px;padding:0;font-size:11px}
+ #app #control-panel #table-tools .art{height:21px}
+ #app #control-panel #dock .phase{padding:0 2px;min-height:44px}
+ #app #control-panel #dock .phase #instruction{font-size:15px}
+ #app #control-panel #dock #coach,#app #control-panel #dock #status:empty,#app #control-panel #dock #flow-markers{display:none}
+ #app #control-panel #dock .placement-options{min-height:44px;margin:0}
+ #app #control-panel #dock #tray-content{padding:0}
+ #app #control-panel #dock .commit-row{margin:2px 0 0}
+ #app #control-panel #dock .target-line{min-height:16px;margin:0}
+ #app #control-panel #dock .pools .pool .dice[data-count="6"]{gap:1px}
+ #app #control-panel #dock .pools .pool .dice[data-count="6"] .die.tile{width:44px}
+ #app #control-panel #dock .pools .pool .dice[data-count="6"] .die.tile span{font-size:11px}
+ #app #control-panel #dock .pools .pool:has([data-count="6"]){grid-template-columns:32px 1fr;padding-right:0}
+ #app #control-panel #dock .pools .pool:has([data-count="6"]) .pool-tab{width:32px;min-width:32px}
+}
+:is(#sheet,#app) button:is(#room-create,#room-join,#room-resume,#start-solo,#start-duel,#match-history,#finish,#next-round,#rematch,#return-item,#skip,#final-details) .control-icon{
+ width:17px;height:17px;display:inline-block;vertical-align:middle;margin-right:6px;flex:none
+}
+#app #hud-top #room-status .control-icon{width:15px;height:15px;margin-right:6px;vertical-align:middle}
+#app #live-move .control-icon{color:var(--clan);flex:none}
+@media(max-width:350px){
+ #app #live-move .control-icon{display:none}
+ #app #hud-top #room-status .control-icon{margin-right:3px}
+}
+/* On short screens the decree, undo and lock controls share a row. */
+@media(orientation:landscape) and (max-height:445px){
+ #app.paired #control-panel #dock:has(.commit-split) .phase:has(#tray-toggle[aria-expanded=true]),
+ #app.paired #control-panel #dock #next-picker{display:none}
+}
+@media (orientation:landscape) and (max-height:445px), (orientation:portrait) and (max-height:650px) {
+ #app.paired #control-panel #dock #tray-content:not([hidden]):has(.commit-split){position:relative;display:block;margin:0}
+ #app.paired #control-panel #dock .pools{gap:3px}
+ #app.paired #control-panel #dock .pools .pool{padding-block:1px 3px}
+ #app.paired #control-panel #dock .pools .pool .dice{gap:3px}
+ #app[data-phase=resolve] #control-panel #dock .dock-title,#app[data-phase=resolve] #control-panel #dock #turn-context{display:none}
+ #app[data-phase=resolve] #control-panel #dock .resolve-dice{margin:2px 0 5px;gap:3px}
+ #app[data-phase=resolve] #control-panel #dock:has(#decree-info) .card-hint{display:none}
+ #app[data-phase=resolve] #control-panel #dock #status:empty{display:none}
+}
+@media(orientation:landscape) and (max-height:345px){
+ #app.paired #control-panel #dock .pools .pool{padding-block:0}
+ #app.paired #control-panel #dock .pools{gap:1px}
+ #app.paired #control-panel #dock .commit-split{margin-top:2px}
+ #app #hud-top #live-move:not([hidden]){min-height:21px}
+ #app #hud-top #regions .region{min-height:42px}
+}
+
+/* Keep reference and camera buttons in their own row. Only actions scroll. */
+#app #control-panel:not(:has(.camera-controls[open])) {
+  display:flex;flex-direction:column;overflow:hidden;gap:0
+}
+#app #control-panel:not(:has(.camera-controls[open])) #dock {
+  flex:0 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin
+}
+#app #control-panel #map-actions,#app #control-panel #table-tools {flex:none}
+#app #control-panel:has(#map-actions:not([hidden])) #table-tools {display:flex}
+#app #control-panel #table-tools .camera-controls:not([open]) {width:20%}
+#app #control-panel #table-tools #quick-fit {
+  width:19%;min-width:44px;min-height:46px;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:2px;padding:0;margin:0 1px;border:1px solid #458b84;border-radius:10px;
+  background:linear-gradient(#17494b,#0a282e);box-shadow:inset 0 1px #fff2,0 2px #00191d;
+  color:#a3f6df;clip-path:none;filter:none;touch-action:manipulation
+}
+#app #table-tools #quick-fit svg {width:21px;height:21px}
+#app #table-tools #quick-fit small {font:750 12px/1 system-ui}
+#app #table-tools #quick-fit:active {transform:translateY(1px);background:#20605b}
+#app #control-panel:has(.camera-controls[open]) #quick-fit {display:none}
+#app #control-panel:has(.camera-controls[open]) #map-actions:not([hidden]) {display:none}
+#app #control-panel:has(#map-actions:not([hidden])) #dock :is(#decree-info,.phase,#coach,.card-hint,#status,.shape-copy,.dock-title,#turn-context,#effect-path) {display:none}
+#app #control-panel:has(#map-actions:not([hidden])) #dock #tray-content {padding:0}
+@media (max-width:579px) {
+  #app #control-panel #table-tools .board-strip button,
+  #app #control-panel #table-tools .camera-controls:not([open]) summary {font-size:clamp(10px,3vw,12px);margin:0 1px}
+  #app #control-panel #table-tools #quick-fit small {font-size:clamp(10px,3vw,12px)}
+  #app #control-panel #table-tools .board-strip {min-width:0}
+  #app #control-panel #table-tools #relics {min-width:0}
+}
+@media (orientation:portrait) and (max-height:740px) {
+  #app[data-mode] #control-panel:not(:has(.camera-controls[open])) {max-height:49dvh}
+  #app[data-mode] #control-panel #dock .phase {min-height:44px;padding-block:0}
+  #app[data-phase=resolve] #control-panel #dock #coach {display:none}
+  #app #control-panel #dock #tray-content {padding:0 3px}
+  #app #control-panel #dock :is(.placement-options,.commit-row,.target-line) {margin-block:2px}
+  #app #control-panel #dock #decree-info .decree-strip {margin-block:1px}
+  #app #control-panel #table-tools {margin-top:2px;padding:0}
+}
+
+@media (orientation:portrait) and (max-height:650px) {
+  #app.paired #control-panel #dock #next-picker {display:block;line-height:16px;height:18px;padding:2px 0 0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+}
+@media (orientation:landscape) and (max-height:445px), (orientation:portrait) and (max-height:700px) {
+  #app[data-effect=crate] #dock .choice-hint {display:none}
+  #app #control-panel #dock .project-choices {padding-block:2px;margin:0}
+  #app #control-panel #dock .project-choices>button {min-height:96px;padding:5px 7px}
+  #app #control-panel #dock .project-choices .power-card {gap:3px}
+  #app #control-panel #dock .choice-tools {margin:3px 0 0}
+}
+@media (orientation:portrait) and (max-height:650px) {
+  #app[data-mode][data-effect=crate] #control-panel:not(:has(.camera-controls[open])) {max-height:52dvh}
+}
+@media (orientation:landscape) and (max-height:510px) {
+  #app #control-panel:not(:has(.camera-controls[open])) #dock {flex:1 1 auto}
+}

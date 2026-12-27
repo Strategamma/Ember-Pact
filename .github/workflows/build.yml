@@ -1,0 +1,36 @@
+name: Ember Pact build
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  game:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+        env:
+          PACT_PLAYTEST: "1"
+      - run: npm run build
+        env:
+          VITE_ROOM_URL: ${{ vars.VITE_ROOM_URL }}
+      - name: Verify mobile rooms and offline startup
+        env:
+          ROOM_DB: ':memory:'
+          PORT: '5192'
+        run: |
+          npx playwright install --with-deps chromium
+          node server/start.mjs &
+          server_pid=$!
+          trap 'kill "$server_pid" || true' EXIT
+          curl -fsS --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:5192/healthz
+          node tests/game-night-browser.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ember-pact-web
+          path: dist/
+          if-no-files-found: error

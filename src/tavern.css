@@ -1,0 +1,59 @@
+#app #hud-top:has(#live-move:not([hidden])){max-height:none}
+#app #room-status:not([hidden]){border-top:1px solid #438487;padding:2px;letter-spacing:.03em}
+#app #live-move:not([hidden]),#app #decree-info .decree-strip{
+  display:flex;align-items:center;min-width:0;gap:7px;width:100%;padding:4px 10px;border:1px solid #8bd5c333;
+  clip-path:none;border-radius:9px;background:linear-gradient(110deg,#164047,#09272e);min-height:34px;
+  font:600 12px/1.25 system-ui;color:#e3f7f1;text-align:left;box-shadow:inset 0 1px #fff1,0 2px 3px #0005;
+}
+#app #live-move b,.move-row b{color:var(--clan);max-width:30%;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+#app #live-move span,#app #decree-info .decree-strip span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app #live-move i{font:20px/1 system-ui}
+#app #decree-info .decree-strip{margin:4px 0;color:#ffdfa4;border-color:#b08953aa;background:linear-gradient(115deg,#493824,#1c3132 90%);min-height:40px}
+#app .decree-strip i{font:700 16px Georgia;color:#ffd164}
+#app .decree-strip span{color:#ffefd4;font-weight:500}
+#app .decree-strip strong{font-size:17px}
+#sheet .decree-face{padding:20px 14px 12px;border-radius:17px;border:1px solid #edbc69;text-align:center;
+  background:radial-gradient(ellipse at 50% 29%,#3b7771,#12383c 48%,#08232b);
+  box-shadow:inset 0 0 0 4px #102729,inset 0 0 0 5px #ffc76870,0 6px 18px #0004}
+#sheet .decree-face i{display:grid;place-items:center;width:94px;height:94px;margin:15px auto;
+  font:800 29px Georgia;color:#fff2b3;border:3px double #ffe2a3;border-radius:50%;background:radial-gradient(circle at 35% 25%,#866330,#342521 78%);
+  box-shadow:0 4px #654123,0 8px 14px #0008,0 0 25px #ffdd7644}
+#sheet .decree-face :is(small,b){color:#ffdc8c;font:800 11px system-ui;letter-spacing:.13em;text-transform:uppercase}
+#sheet .decree-face section{padding:10px;background:#001b2480;border-radius:9px}
+#sheet .decree-face p{margin:5px 0 12px}
+#sheet .move-row{display:flex;align-items:center;gap:10px;min-height:48px;text-align:left;overflow-wrap:anywhere;width:100%;padding:9px 10px;
+ border:0;border-left:3px solid var(--clan);background:#0e3238;opacity:1;filter:none;clip-path:none;margin:5px 0;font:550 14px/1.4 system-ui}
+#sheet .move-row span{flex:1}
+#sheet .move-row small{color:#aad3ce}
+#app #control-panel #table-tools details[open] button:has(svg){flex-direction:column;min-height:53px;color:#bff4ef;border-radius:10px;border:1px solid #518481}
+#app #control-panel #table-tools details[open] button small{font:650 12px/1.1 system-ui;color:#fff}
+#app #control-panel #table-tools :is(#orbit-mode,#camera-done){grid-column:span 2;font:750 14px system-ui}
+.camera-tip{grid-column:1/-1;color:#bce6df;text-align:center;font:600 12px/1.3 system-ui}
+#sheet:has(#room-name) label{display:grid;gap:6px;margin:15px 0 8px;color:#a5dcd5;font:700 13px system-ui}
+#sheet :is(#room-code,#room-name){width:100%;min-height:48px;border:1px solid #497c78;background:#041f24;border-radius:10px;color:white;padding:10px 12px;font:600 16px system-ui}
+#sheet #room-code,.room-key{font:850 26px/1.4 monospace;letter-spacing:.25em;text-align:center;color:#ffdf96;text-transform:uppercase}
+#sheet .room-key{padding:14px 0;border:1px solid #bb995a;border-radius:12px;background:#091e20;font-size:34px}
+#sheet :is(#room-join,#room-create,#copy-room,#room-resume){width:100%;margin:6px 0}
+#app :is(button,summary),#sheet button,#play-shell button{transition:filter .16s ease,translate .16s ease,border-color .16s ease,box-shadow .16s ease}
+@media(hover:hover){
+ :is(#app,#sheet,#play-shell) :is(button:enabled,summary):hover{filter:brightness(1.17);translate:0 -2px;outline:2px solid #97f7e2;outline-offset:-2px}
+ #app :is(.die,.region):enabled:hover{outline-color:var(--region,var(--die,#97f7e2))}
+ #app :is(.tile,.decree-strip):enabled:hover{outline-color:#ffe7a1}
+}
+:is(#app,#sheet,#play-shell) :is(button,summary,input):focus-visible{outline:3px solid #fff0a9;outline-offset:-3px}
+:is(#app,#sheet,#play-shell) button:enabled:active{translate:0 2px;filter:brightness(.93)}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.reduced-motion) #sheet .decree-face{animation:deal-card .32s cubic-bezier(.18,.86,.22,1.15)}
+ html:not(.reduced-motion) #app #live-move span{animation:arrive .33s ease-out}
+ html:not(.reduced-motion) .move-row{animation:arrive .24s ease-out}
+}
+@keyframes deal-card{from{opacity:.3;transform:perspective(700px) rotateY(-30deg) translateY(14px)}}
+@keyframes arrive{from{opacity:.1;transform:translateX(-10px)}}
+@media(prefers-reduced-motion:reduce){:is(#app,#sheet,#play-shell) :is(button,summary){transition:none;translate:none!important}}
+html.reduced-motion :is(#app,#sheet,#play-shell) :is(button,summary){transition:none;translate:none!important}
+#sheet :is(#room-create,#room-join,#copy-room){clip-path:none;border-radius:12px;border:1px solid #91efd3;background:linear-gradient(#21b887,#08674f);box-shadow:inset 0 2px #d1ffdf44,0 3px #053d34;color:white;font:800 16px/1.2 system-ui;text-align:center}
+#sheet #room-join{background:linear-gradient(#2a5760,#11313b);border-color:#69a1ac}
+#sheet:has(#room-name) p{font:500 14px/1.45 system-ui;color:#c1dfdd}
+#sheet #room-error:empty{display:none}
+#app .decree-strip i{white-space:nowrap}
+#app #live-move[hidden]{display:none}

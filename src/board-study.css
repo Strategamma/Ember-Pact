@@ -1,0 +1,315 @@
+/* A05 in the existing game screen. Imported by the review build only. */
+:root {
+  --ruby-glass:url('../design/ember-pact/components/button-family-v2/primary.png');
+  --jade-glass:url('../design/ember-pact/components/button-family-v2/secondary.png');
+  --jade-key:url('../design/ember-pact/components/button-family-v2/icon.png');
+}
+#app {margin:0}
+#app .blue-art {
+  display:block;position:absolute;inset:0;
+  background:url('../design/ember-pact/components/score-family-v1/blue-clan-score.png') center/contain no-repeat;
+  filter:drop-shadow(0 2px 2px #0009);
+}
+#app .active .blue-art {filter:drop-shadow(0 0 4px #87dbffb3)}
+#app .player.player-illustrated {background:none;box-shadow:none;border:0;overflow:visible}
+#app .score-illustration {max-width:175px}
+#app .player-illustrated .score-label {top:47%;transform:translateY(-50%);color:#ffedca;text-shadow:0 1px 3px #000}
+#app .player .score-totals {margin-top:-2px;line-height:1.35;font-variant-numeric:tabular-nums}
+#app .player.active .score-totals em:last-child {color:#ffda89}
+#app .region-panel {margin-top:4px}
+#app .region-heading {letter-spacing:.13em}
+#app .phase {background:linear-gradient(110deg,#082c2d,#183a32 64%,#092325);border-radius:12px}
+#app .phase strong {font-family:Georgia,serif;letter-spacing:.015em}
+#app .phase .eyebrow {font-weight:650;letter-spacing:.1em;color:#ecc983}
+#app .phase::before,#app #tray-content::before {opacity:.48}
+#app #tray-content {background:linear-gradient(168deg,#153737fa,#091e22f7);border-radius:12px}
+#app :is(.icon,.camera-controls summary,.board-strip button),#app button.primary,#sheet button.primary,#play-shell button.primary {
+  color:#ffedca;clip-path:none;text-shadow:0 1px 2px #061315;
+  border:0;background:var(--jade-glass) center/110% 126% no-repeat;box-shadow:none;
+  filter:drop-shadow(0 2px 2px #010e13a6);
+}
+#app :is(.icon,.camera-controls summary,.board-strip button)::before,#app button.primary::before {display:none}
+#app .icon,#app .camera-controls summary {
+  background:var(--jade-key) center/112% 112% no-repeat;
+  font:600 21px/1 Georgia,serif;border-radius:10px;
+}
+#app .camera-controls summary {display:grid;place-items:center}
+#app button.primary:enabled,#sheet button.primary:enabled,#play-shell button.primary:enabled {
+  background:var(--ruby-glass) center/109% 123% no-repeat;
+  color:#fff0d2;box-shadow:none;border:0;filter:drop-shadow(0 2px 2px #0007);
+}
+#app button.primary:disabled {filter:grayscale(.8);opacity:.63}
+
+/* The header, playfield and console own separate grid tracks. Clipping is
+   intentional: neither an enlarged island nor a deep tray crosses tracks. */
+#app:not([hidden]) {
+  --brass:#ab8755;--edge:#433522;--bevel:#dbbb7a;
+  position:fixed;inset:0;display:grid;width:100%;height:100dvh;min-height:0;max-width:none;
+  grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;
+  grid-template-areas:"scores" "island" "console";gap:7px;
+  padding:max(5px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right))
+    max(7px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));
+  overflow:hidden;pointer-events:auto;
+  background:radial-gradient(ellipse at 28% 0,#253e3a,transparent 64%),
+    repeating-linear-gradient(105deg,#0e2222 0 1px,#0d2020 1px 4px);
+}
+#app #playfield {
+  grid-area:island;position:relative;min-width:0;min-height:0;overflow:hidden;
+  border-radius:14px;border:2px solid #8e7148;background:#14373d;
+  box-shadow:0 1px 0 #dfc69766,0 -2px 2px #030c0f,0 0 0 3px #071b1b;
+}
+#app #playfield::after {
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  box-shadow:inset 0 3px 9px #001517b3,inset 0 0 26px #00171d74;
+}
+#app #playfield #world {position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:auto}
+#app #hud-top,#app #control-panel {
+  min-width:0;min-height:0;isolation:isolate;position:relative;inset:auto;
+  width:100%;max-width:none;margin:0;pointer-events:auto;overflow:auto;
+  overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#99845c #0b201f;
+}
+#app #hud-top {grid-area:scores;max-height:26dvh;padding:2px 4px 6px}
+#app #control-panel {grid-area:console;max-height:44dvh;padding:2px 3px 6px}
+#app #hud-top .hud {padding:0;grid-template-columns:44px minmax(0,1fr) 44px;gap:4px}
+#app #hud-top .scores {gap:6px;min-width:0}
+#app #hud-top .player {min-width:0;min-height:44px}
+#app #hud-top .score-illustration {max-width:152px}
+#app #hud-top .score-totals {font-size:10px;line-height:13px}
+#app .region-panel {margin:4px 0 0}
+#app #regions {grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+#app #regions .region {min-width:0;min-height:48px;padding:4px 3px 5px}
+#app .region-heading {font:600 9px/1.2 system-ui;letter-spacing:.065em}
+#app .region-face {min-width:0}
+#app #table-tools {display:flex;align-items:start;gap:5px;padding:0 1px 6px}
+#app #table-tools :is(.board-strip,.camera-controls) {
+  position:static;inset:auto;width:auto;max-width:none;padding:0;margin:0;
+  border:0;background:none;box-shadow:none;pointer-events:auto;
+}
+#app #table-tools .board-strip {display:grid;flex:1;grid-template-columns:1fr 1.4fr 1.16fr .82fr;gap:5px}
+#app #table-tools .board-strip :is(button,#relics) {
+  display:flex;justify-content:center;padding:2px;min-width:44px;min-height:44px;
+  font:600 clamp(10px,2.85vw,12px)/1.15 system-ui;letter-spacing:0;white-space:normal;
+}
+#app .board-strip button>span[aria-hidden] {display:none}
+#app #table-tools .camera-controls {display:block;flex:none}
+#app #table-tools summary {font:700 15px Georgia;cursor:pointer;list-style:none}
+#app #table-tools summary::-webkit-details-marker {display:none}
+#app #table-tools:has(details[open]) .board-strip {display:none}
+#app #table-tools details[open] {width:100%}
+#app #table-tools details[open] summary {float:right;margin-left:6px;outline:1px solid #88d3bf}
+#app #table-tools details[open]>div {
+  display:grid;grid-template-columns:repeat(4,minmax(44px,1fr));gap:6px;margin:0;
+}
+#app #table-tools details button {width:auto;min-width:44px;min-height:44px;padding:3px;font:600 12px system-ui}
+#app #table-tools details :is(#turn-left,#turn-right,#zoom-in,#zoom-out) {font-size:20px}
+#app .camera-controls:has(#orbit-mode[aria-pressed=true]) summary,
+#app .camera-controls #orbit-mode[aria-pressed=true] {outline:2px solid #97f5d6;color:#9ff8d9}
+#app #control-panel #dock {
+  position:relative;inset:auto;transform:none;width:100%;max-width:none;min-width:0;
+  height:auto;max-height:none;overflow:visible;margin:0;padding:0;gap:6px;
+}
+#app #dock>* {min-width:0;flex:none}
+#app #dock .phase {grid-template-columns:minmax(0,1fr) 44px 44px;gap:4px;min-height:48px;margin:0;padding:3px 4px 3px 10px}
+#app #dock .phase>div {min-width:0;overflow-wrap:anywhere}
+#app #dock #phase-info {visibility:visible}
+#app #dock #tray-toggle {grid-column:3}
+#app #dock #tray-content {max-height:none;overflow:visible;padding:6px 8px 9px}
+#app #dock #tray-content[hidden],#app #dock #coach[hidden],#app #game-feedback[hidden] {display:none}
+#app #dock #coach {margin:0;padding:5px 8px}
+#app #dock #coach .guide-copy {grid-row:1}
+#app #dock #coach:not([hidden]) {display:grid;grid-template-columns:minmax(0,1fr) 44px 44px}
+#app #dock #coach #got-tip {grid-column:3}
+#app #dock #coach #tip-meaning,#app #dock #coach #got-tip {grid-row:1}
+#app #dock #coach #tip-text {font-size:11px;line-height:1.3}
+#app #dock #game-feedback {
+  position:static;inset:auto;translate:none;width:auto;max-width:100%;text-align:left;
+  border:0;background:none;box-shadow:none;padding:0;line-height:1.3;font-size:13px;
+}
+#app #game-feedback:not([hidden])+div {display:none}
+#app #dock .pool-commit {display:grid;grid-template-columns:minmax(0,1fr) 76px;gap:7px;margin-top:6px}
+#app #dock .pool-commit>button {position:relative;inset:auto;margin:0;width:auto;min-height:44px;font-size:12px}
+#app #dock #targets {position:relative;inset:auto;width:auto;min-width:44px;font-size:12px}
+#app #dock #targets::after {content:none}
+#app #control-panel #map-actions:not([hidden]) {
+  position:relative;inset:auto;width:100%;max-width:none;display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(134px,42%);align-items:center;
+  gap:3px 7px;padding:7px 8px;margin:0 0 7px;overflow-wrap:anywhere;
+}
+#app #map-actions>div {grid-column:2;grid-row:1/3;margin:0}
+#app #map-actions small {grid-column:1;line-height:1.3;margin:0}
+#app #map-actions #map-confirm {padding:4px;letter-spacing:0;white-space:normal}
+#app #control-panel:has(#map-actions:not([hidden])) :is(#table-tools,.commit-row,.target-line) {display:none}
+#app #dock .source-caption {margin-bottom:2px}
+#app #dock .reveal-copy {margin:2px 0 6px;font-size:12px}
+#app #dock #status:empty {display:none}
+#app #dock #roll {min-height:50px}
+#app #dock .placement-sigil {display:none}
+#app #dock .placement-options {grid-template-columns:44px minmax(0,1fr)}
+#app #dock .turn-context {margin:3px 0}
+#app #dock .effect-path {overflow-wrap:anywhere}
+#app #dock #flow-markers {display:none}
+#app #dock #status {overflow-wrap:anywhere}
+#app #dock #phase-label {overflow-wrap:anywhere}
+#app #dock .guide-pin {display:none}
+
+#app #dock .choice-tools {gap:6px}
+#app #dock .dice {padding-block:6px}
+#app #dock .pool .dice {min-width:0}
+#app #dock .target-line {flex-wrap:wrap}
+#app #dock #action-area {min-width:0}
+#app #dock .die {flex-shrink:0}
+#app #dock .pools .pool {min-width:0}
+#app #dock .pools .pool .dice {flex-wrap:nowrap;overflow-x:auto}
+#app #dock .resolve-dice {flex-wrap:nowrap;overflow-x:auto}
+@media (max-height:690px) and (max-width:699px) {
+  #app #hud-top .region-heading {display:none}
+  #app #hud-top .region {min-height:44px}
+  #app #dock #tip-title {display:none}
+  #app #dock .phase {min-height:44px;padding-block:0}
+  #app #dock #coach {padding-block:2px}
+  #app #dock #turn-context {font-size:11px}
+  #app #dock #effect-path {font-size:10px}
+  #app #dock #tray-content {padding-top:4px}
+}
+@media (min-width:940px),(orientation:landscape) and (min-width:580px) {
+  #app:not([hidden]) {
+    grid-template-columns:minmax(0,1fr) clamp(308px,32vw,410px);
+    grid-template-rows:auto minmax(0,1fr);
+    grid-template-areas:"island scores" "island console";
+    gap:10px;
+  }
+  #app #hud-top {max-height:40dvh}
+  #app #control-panel {max-height:none}
+  #app #hud-top .region-heading {display:flex}
+  #app #dock #flow-markers {display:flex}
+  #app #control-panel #dock {gap:9px}
+  #app #table-tools {padding-bottom:9px}
+}
+
+#app #dock .pool,#app #dock .assignment-source .dice,#app #dock .resolve-dice {
+  border-radius:10px;background:linear-gradient(130deg,#08171a,#122b2c);
+  box-shadow:inset 0 3px 7px #020d0eb3,0 1px #efd59942;
+}
+#app #dock .pool.chosen,#app #dock .pool.drop-here {background:#214c43;box-shadow:inset 0 0 15px #71ebd550}
+#app #dock :is(.phase,#coach,#tray-content),#app #map-actions {
+  border-radius:11px;
+  box-shadow:inset 0 1px #ffe9b85c,inset 0 -2px 3px #041718,0 3px #4a3927,0 5px 5px #0008;
+}
+#app #dock .phase>div,#app #dock .guide-copy,#app #map-actions b,
+#app #map-actions small,#app #dock .turn-context,#app #dock #effect-path {
+  transform:perspective(640px) rotateX(4deg) translateZ(2px);
+  text-shadow:0 1px 1px #010d11;
+}
+#app #dock .phase {margin-bottom:2px}
+#app #dock .phase strong {font-size:15px;line-height:1.2}
+#app #dock #tray-content {padding-bottom:12px}
+#app #dock .text,#app #map-cancel,#app #coach :is(#got-tip,#tip-meaning) {background:linear-gradient(#254d49,#143432);border:1px solid #736444;border-radius:8px}
+#app #dock button.primary,#app #map-confirm,#play-shell button.primary,#sheet button.primary {
+  letter-spacing:.04em;
+}
+#app #dock #coach {order:3}
+#app #dock #coach #got-tip,#app #dock #coach #tip-meaning {border-radius:6px}
+#app #dock #coach {gap:5px;padding-bottom:8px}
+#app #dock .phase,#app #dock #coach {overflow-wrap:anywhere}
+#app #dock .phase button,#app #hud-top button.icon {padding:1px}
+#app #dock button:disabled,#app #table-tools button:disabled {opacity:.55;--drop:2px}
+#app #dock .die.selected {outline:2px solid #9cece1;outline-offset:1px}
+#app #control-panel #table-tools {padding-bottom:9px}
+#app #dock #action-area button.just-moved {outline-color:#ffe195}
+#app #dock .board-summary {font-variant-numeric:tabular-nums}
+#sheet::backdrop {background:radial-gradient(ellipse at top,#244441,#081b1e)}
+#sheet[open] {border:1px solid #c8a66c;box-shadow:inset 0 1px #fff2bf77,0 5px #614329,0 19px 38px #0009}
+#sheet button {margin-block-end:5px}
+@media(prefers-reduced-motion:no-preference) {
+  html:not(.reduced-motion) :is(#app,#sheet,#play-shell,#home-shell) :is(button,summary) {
+    transition:transform 130ms cubic-bezier(.2,.85,.25,1),box-shadow 120ms,outline-color 120ms;
+  }
+  html:not(.reduced-motion) body :is(#app,#sheet,#play-shell,#home-shell) :is(button:enabled,summary):active {
+    transform:perspective(540px) translateY(3px) rotateX(2deg)!important;
+    scale:1;translate:none;box-shadow:inset 0 2px 6px #0006,0 1px 0 #4c3c29!important;
+    --drop:1px;
+  }
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  html:not(.reduced-motion) body :is(#app,#sheet,#play-shell,#home-shell) :is(button:enabled,summary):hover:not(:active) {
+    transform:perspective(540px) rotateX(5deg) translate3d(0,-1px,3px);
+  }
+}
+@media (max-height:720px) and (orientation:portrait) {
+  #app #hud-top .region-heading,#app #dock .reveal-copy {display:none}
+  #app #dock .phase {min-height:44px;padding-block:0}
+  #app #dock #tray-content {padding-block:2px 8px}
+  #app #dock .source-caption small {display:none}
+  #app #dock .source-caption {font-size:11px}
+  #app #dock .pools {margin-block:3px}
+}
+
+/* Quiet recessed instrument panel, raised playing pieces and one lit action. */
+#app #hud-top .hud,#app #hud-top .region-panel,#app #control-panel #dock {
+  background:none;border:none;box-shadow:none;clip-path:none;
+}
+#app #hud-top .region-panel {padding:2px 0}
+#app #hud-top .region-heading {justify-content:space-between;color:#d8c9a8;text-transform:uppercase}
+#app #hud-top .region-heading small {font:600 10px system-ui}
+#app #hud-top .player .score-totals {display:flex;justify-content:center;align-items:baseline;gap:3px;color:#efe5d0;font:600 10px system-ui;margin:-2px 0 0}
+#app #hud-top .player .score-totals em {font:bold 21px/1 Georgia;color:#ffebbf;text-shadow:0 2px 1px #000}
+#app #hud-top .player .score-totals span {color:#bfd4cd;margin-left:3px}
+#app #hud-top .active .score-totals span {color:#ffda89}
+#app #regions .region {
+  border:1px solid #7596954a;border-top:4px solid var(--region);border-radius:6px;
+  background:linear-gradient(165deg,color-mix(in srgb,var(--region) 23%,#12272c),#091c20);
+  box-shadow:inset 0 1px #ffffff1f,0 2px #030f12;
+}
+#app #regions .region small {font:700 12px/1.3 system-ui;font-variant-numeric:tabular-nums}
+#app #regions .region.scouted {outline:2px solid #ffde8d;outline-offset:0;box-shadow:inset 0 0 16px var(--region)}
+#app #dock .phase {border:0;border-left:3px solid #ddb572;background:linear-gradient(100deg,#234442,#0f282a);box-shadow:inset 0 1px #ffffff18,0 2px 2px #041315}
+#app #dock #instruction {font:700 clamp(16px,4.2vw,19px)/1.12 Georgia;color:#fff4db;text-wrap:balance}
+#app #dock #phase-label {font:700 10px/1.6 system-ui;color:#f4cf8a}
+#app #dock :is(.phase,#tray-content)::before {display:none}
+#app #dock #tray-content {border:0;background:#102d30;box-shadow:inset 0 1px #fff1,0 2px #06171c}
+#app #dock #coach {background:none;border:0;box-shadow:none}
+#app #dock #coach #tip-text {color:#c5d7cd}
+#app #control-panel #table-tools {padding:9px 0 0}
+#app #table-tools .board-strip button,#app #dock .text {
+  color:#e0ebe2;background:linear-gradient(#224343,#132e31);box-shadow:inset 0 1px #ffffff25,0 2px #031416;
+  border:none;border-radius:8px;filter:none;
+}
+#app #dock button.primary:enabled,#app #map-actions #map-confirm:enabled {
+  background:linear-gradient(#ffe6a2,#efb85d 85%,#df9a47);color:#321c0e;text-shadow:0 1px #fff6;
+  border:1px solid #ffdc86;box-shadow:inset 0 2px #fff3bf,0 4px #905026,0 7px 9px #0006;
+  border-radius:10px;filter:none;transform:perspective(600px) rotateX(5deg);
+}
+#app #dock #roll {display:flex;align-items:center;justify-content:center;gap:10px;font:700 19px Georgia}
+#app #dock .die {box-shadow:inset 0 2px #fff5,inset 0 -2px #0002,0 3px #47382c,0 5px 4px #0008}
+#app #dock .die.selected {outline:2px solid #fff2be;box-shadow:0 0 12px #ffe395ac;translate:0 -2px}
+#app:is([data-phase=split],[data-phase=choose],[data-phase=reveal]) #dock #turn-context {display:block;color:#e7e8d5;font:500 12px/1.35 system-ui}
+#app #dock #tray-content #turn-context.scouting {color:#ffe099;font-weight:700}
+#app #dock :is(.pool-instruction,.source-caption,.footer-note) {display:none}
+#app #dock .pools .pool {display:grid;grid-template-columns:46px minmax(0,1fr);align-items:center;gap:0 7px;padding:4px 6px;border:1px solid #48615f}
+#app #dock .pools .pool .pool-tab {grid-row:1/3;width:46px;min-width:44px;padding:0;font:700 22px Georgia}
+#app #dock .pools .pool .dice {grid-column:2;padding:3px 2px 6px;justify-content:flex-start}
+#app #dock .pools .pool .dice:has(>.muted:only-child){display:none}
+#app #dock .pile-read {grid-column:2;color:#f9dfaa;text-align:left;font:600 12px/1.25 system-ui;overflow-wrap:anywhere;pointer-events:none}
+#app #dock .pool.destination {border-color:#e8bc68}
+#app #dock .pool.chosen {outline:2px solid #a2f7d8}
+#app #dock .assignment-source .dice {justify-content:safe center;flex-wrap:nowrap;overflow-x:auto;padding-inline:4px}
+#app #dock .pool-selected {font-size:9px}
+@media(max-width:939px) and (orientation:portrait){
+  #app #dock #coach {padding-block:2px}
+  #app #dock .pools {gap:5px;margin-block:4px}
+  #app #dock .pools .pool {padding:2px 4px}
+  #app #dock .pools .pool .dice {padding-block:1px 4px}
+  #app #dock #tray-content {padding:3px 5px 8px}
+  #app #dock .reveal-copy {font-size:11px}
+}
+#app #dock .guide-target:not(:focus-visible) {outline:none}
+#app #dock .pool.destination .pool-tab {color:#ffedbe;box-shadow:inset 0 0 0 2px #ffd575,0 3px #503622}
+#app #dock .pool .pool-tab:focus-visible {outline:3px solid #b8fff0}
+#app #dock #tip-title {font:650 11px system-ui;color:#ffdd9e}
+#app #hud-top #regions .region-face {grid-template-columns:minmax(0,1fr);justify-items:center}
+#app #hud-top #regions .biome {position:static;grid-row:auto;font-size:12px;line-height:1;color:var(--region)}
+#app #regions .sockets {display:flex;justify-content:center;gap:2px}
+#app #regions .socket {width:5px;height:5px;font-size:5px}
+@media(max-height:740px){
+  #app #hud-top #regions .biome {display:none}
+}

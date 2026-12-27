@@ -1,0 +1,83 @@
+#sheet .live-lesson .rivals{display:flex;justify-content:center;align-items:center;gap:16px;font-size:28px;color:#f4c765}
+#sheet .live-lesson .rivals span:first-child{color:#ff7355}
+#sheet .live-lesson .rivals span:last-child{color:#8bc9ff}
+#sheet .tutorial-route{padding-left:1.5em;line-height:1.6;color:#ffebc1}
+#sheet .tutorial-route li::marker{color:#e7b960;font-weight:800}
+#app #coach.tutorial-coach{border-color:#e5be70;background:linear-gradient(135deg,#263d38,#102c34);box-shadow:0 2px 10px #0007}
+#app #coach.tutorial-coach #got-tip{display:none}
+#app #coach.tutorial-coach #tip-title{color:#ffdc91;letter-spacing:.045em}
+#app #coach.tutorial-coach #tip-meaning{align-self:center}
+#app #coach.tutorial-coach .guide-copy{grid-row:1}
+#app .tutorial-complete{font-weight:800;color:#f8d78b;text-align:center}
+#app.live-tutorial #dock #coach:not([hidden]){display:grid;order:0;margin:3px 5px;padding:4px 7px;gap:4px}
+#app.live-tutorial.paired #dock #coach:not([hidden]){display:grid}
+#app.live-tutorial #dock #coach #tip-text{font-size:12px;line-height:1.25}
+#app.live-tutorial #dock #coach #tip-title{font-size:11px}
+#app.live-tutorial #dock #coach #tip-meaning{grid-row:1}
+#app.live-tutorial #dock #coach #got-tip{display:none}
+@media(max-height:640px) and (orientation:portrait){
+ #app.live-tutorial #dock #coach:not([hidden]){margin:2px 4px;padding:3px 5px}
+ #app.live-tutorial #dock #coach #tip-text{font-size:11px}
+}
+body #home-shell .home-secondary:has(#home-install:not([hidden])){grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+body #home-shell .home-secondary button{min-width:0}
+body #home-shell #home-install:not([hidden]){display:flex;align-items:center;justify-content:center;gap:5px}
+body #home-shell #home-install>span{display:grid;place-items:center;background:none;color:#ffdfa0}
+body #home-shell #home-install>span svg{display:block;width:24px;height:24px;filter:drop-shadow(0 2px 1px #161410)}
+body #home-shell #home-install[hidden]{display:none}
+@media(max-width:420px){
+ body #home-shell .home-secondary:has(#home-install:not([hidden])) button{flex-direction:column;padding:4px;min-height:66px}
+ body #home-shell .home-secondary:has(#home-install:not([hidden])) b{font-size:13px;line-height:1.1}
+}
+#sheet .install-steps p{padding:8px 10px;background:#102f35;border:1px solid #376268;border-radius:8px;margin:8px 0}
+#sheet .install-steps b{color:#ffdfa0}
+#play-shell #play-back{display:flex;align-items:center;justify-content:center;gap:7px;padding:0 14px;min-height:44px;line-height:1}
+#sheet .sheet-head #sheet-back{width:44px;min-width:44px;max-width:44px;flex:0 0 44px;height:44px;padding:0;display:grid;place-items:center}
+#sheet .sheet-head #sheet-back[hidden]{display:none}
+#sheet .sheet-head #sheet-back .control-icon{width:22px;height:22px}
+#sheet .journal-tabs .art{width:23px;height:23px;display:block;flex:none}
+#sheet .power-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#sheet .power-grid .spell{margin:0;min-width:0}
+#sheet .power-grid .spell summary{display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:5px;aspect-ratio:1;min-height:126px;padding:8px 6px;text-align:center}
+#sheet .power-grid .spell-name{display:flex;flex-direction:column;gap:3px;text-align:center}
+#sheet .power-grid .spell-name b{line-height:1.1;font-size:clamp(14px,4vw,17px)}
+#sheet .power-grid .spell-name small{margin:0;font-size:11px}
+#sheet .power-grid .cost{text-align:center;display:grid;gap:2px}
+#sheet .power-grid .spell summary>.control-icon{display:none}
+#sheet .power-grid .spell[open]{grid-column:1/-1}
+#sheet .power-grid .spell[open] summary{aspect-ratio:auto;min-height:0;flex-direction:row;justify-content:space-between;text-align:left}
+#sheet .power-grid .spell[open] .spell-name{text-align:left}
+#sheet .chooser-handoff{text-align:center}
+#sheet .chooser-handoff .art{width:92px;height:80px;margin:auto;display:block}
+#sheet .chooser-handoff h2{color:#ffda91}
+#sheet .dice-lesson-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+#sheet .dice-lesson-grid article{background:#102d35;border:1px solid #ad8c57;border-radius:9px;padding:8px;display:flex;align-items:center;flex-direction:column;text-align:center}
+#sheet .lesson-die{width:54px;height:54px;background:var(--piece) center/contain no-repeat;filter:drop-shadow(0 3px 3px #0008)}
+#sheet .dice-lesson-grid b{color:#ffe2a4;font-size:15px}
+#sheet .dice-lesson-grid p{font-size:12px;line-height:1.3;margin:5px 0 0}
+#sheet .lesson-resource{padding:9px 10px;border:1px solid #56756f;background:#0e2d34;border-radius:9px;margin:8px 0}
+#sheet .lesson-resource p{margin:4px 0;font-size:13px;line-height:1.4}
+#sheet[open].treasure-sheet{position:fixed;inset:auto 0 0;margin:0 auto;width:min(100%,620px);max-width:100%;max-height:88dvh;padding:12px 14px max(14px,env(safe-area-inset-bottom));border-radius:18px 18px 0 0}
+@media(prefers-reduced-motion:no-preference){html:not(.reduced-motion) #sheet[open].treasure-sheet{animation:treasure-rise .23s ease-out}}
+@keyframes treasure-rise{from{transform:translateY(100%);opacity:.6}to{transform:translateY(0);opacity:1}}
+#sheet .treasure-lesson{display:flex;align-items:center;gap:10px;font-size:13px}
+#sheet .treasure-lesson .art{width:44px;height:44px;flex:none}
+#sheet .treasure-sheet .project-choices,#sheet.treasure-sheet .project-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;overflow:visible}
+#sheet.treasure-sheet .project-choices button{width:100%;min-width:0;min-height:110px;padding:8px;aspect-ratio:1;overflow:hidden}
+#sheet.treasure-sheet .power-card{text-align:center;justify-items:center;align-content:center;gap:5px}
+#sheet.treasure-sheet .power-card>div:first-child{flex-direction:column;text-align:center;gap:2px}
+#sheet.treasure-sheet .power-card .crates{justify-content:center;flex-wrap:wrap;gap:3px}
+#sheet.treasure-sheet .power-card .crates small{margin:0}
+#sheet.treasure-sheet .almost{outline:2px solid #e4c47a;outline-offset:-3px}
+@media(min-width:520px){#sheet .power-grid,#sheet.treasure-sheet .project-choices{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+#sheet.treasure-sheet .power-card b{font-size:clamp(14px,3.8vw,18px);line-height:1.2}
+#sheet.treasure-sheet .power-card strong{font-size:13px;line-height:1.2}
+#sheet.treasure-sheet .power-card>small{font-size:12px}
+#sheet.treasure-sheet .power-card .seal-icon{--spell:#aadebc;width:36px;height:36px}
+#sheet.treasure-sheet .power-card .seal-icon svg{width:29px;height:29px}
+#sheet.treasure-sheet .power-card .seal-icon[data-glyph=gem]{--spell:#96dafc}
+#sheet.treasure-sheet .power-card .seal-icon[data-glyph=crown]{--spell:#ffda80}
+#sheet.treasure-sheet .power-card .seal-icon[data-glyph=spark]{--spell:#e0b3ff}
+#sheet .sheet-head h1{min-width:0;overflow-wrap:break-word;line-height:1.15}
+#sheet .chooser-handoff .primary{width:100%;margin-top:10px}

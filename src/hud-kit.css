@@ -1,0 +1,37 @@
+/* Each surface owns its skin. Positioning remains in the game layout. */
+#app [data-hud-piece="player-score"]{--hud-art:url('/assets/hud/player-frame.svg')}
+#app [data-hud-piece="region-badge"]{--hud-art:url('/assets/hud/region-frame.svg')}
+#app [data-hud-piece="turn-banner"]{--hud-art:url('/assets/hud/turn-frame.svg')}
+#app [data-hud-piece="learning-hint"]{--hud-art:url('/assets/hud/hint-frame.svg')}
+#app [data-hud-piece="dice-tray"]{--hud-art:url('/assets/hud/tray-frame.svg')}
+#app [data-hud-piece="map-confirmation"]{--hud-art:url('/assets/hud/preview-frame.svg')}
+#app [data-hud-piece="die"]{--hud-art:url('/assets/hud/die-frame.svg')}
+#app :is([data-hud-piece="player-score"],[data-hud-piece="region-badge"],[data-hud-piece="turn-banner"],[data-hud-piece="learning-hint"],[data-hud-piece="dice-tray"],[data-hud-piece="die"]){position:relative;isolation:isolate}
+#app [data-hud-piece="map-confirmation"]{isolation:isolate}
+#app [data-hud-piece]:is([style],button,.phase,#coach,#tray-content,#map-actions)::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;border:12px solid transparent;border-image:var(--hud-art) 16 fill / 12px / 0 stretch}
+#app [data-hud-piece="die"]::before{border-image-width:8px}
+#app #dock{display:flex;flex-direction:column;gap:6px;background:none;border:0;box-shadow:none;backdrop-filter:none}
+#app #dock::before{display:none}
+#app .phase{border-radius:9px;box-shadow:0 3px 8px #0005}
+#app #coach{margin:0;border:0;box-shadow:0 3px 8px #0005}
+#app #tray-content{border:0;border-radius:9px;padding-top:5px;box-shadow:0 3px 8px #0005}
+#app :is(.icon,.board-strip button,.camera-controls summary){--hud-art:url('/assets/hud/tool-frame.svg')}
+#app button.primary{--hud-art:url('/assets/hud/action-frame.svg')}
+#app .direct-choices.project-choices button{--hud-art:url('/assets/hud/card-frame.svg')}
+#app .player .seal img{display:block;width:100%;height:100%;object-fit:contain}
+
+/* A01 keeps the painted silhouette intact; names and scores remain native text. */
+#app .player.player-illustrated{display:flex;flex-direction:column;justify-content:center;gap:0;padding:0;border:0;background:none;box-shadow:none;container-type:inline-size;min-height:48px}
+#app .player.player-illustrated::before{display:none}
+#app .player-illustrated .score-illustration{display:block;position:relative;width:100%;aspect-ratio:3;flex:none}
+#app .player-illustrated .score-illustration>img{display:block;width:100%;height:auto;pointer-events:none;filter:drop-shadow(0 2px 2px #0008)}
+#app .player-illustrated.active .score-illustration>img{filter:drop-shadow(0 0 4px #efc56c99)}
+#app .player-illustrated .score-label{position:absolute;left:40%;right:7%;top:32%;text-shadow:0 1px 2px #350000;text-align:left}
+#app .player-illustrated b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 14px/1 Georgia,serif}
+#app .player-illustrated small{display:block;width:100%;text-align:center;white-space:nowrap;font:10px/1.1 system-ui,sans-serif}
+#app .player-illustrated small em{font:inherit;font-weight:700}
+@container (width < 150px){#app .player-illustrated b{font-size:12px}#app .player-illustrated small{font-size:9px}}
+@container (width < 120px){#app .player-illustrated b{font-size:11px}}
+
+#app :is(.icon,.board-strip button,.camera-controls summary,button.primary,.direct-choices.project-choices button){position:relative;isolation:isolate}
+#app :is(.icon,.board-strip button,.camera-controls summary,button.primary,.direct-choices.project-choices button)::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;border:12px solid transparent;border-image:var(--hud-art) 16 fill / 12px / 0 stretch}

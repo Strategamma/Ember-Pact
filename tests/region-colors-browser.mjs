@@ -1,0 +1,18 @@
+import {chromium} from 'playwright';
+import {createRequire} from 'node:module';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import {REGIONS,CELLS,DIE_REGIONS} from '../src/data.js';
+import {assignBrowser} from './fixtures.js';
+const {PNG}=createRequire(import.meta.url)('../node_modules/playwright-core/lib/utilsBundle.js');
+const rgb=hex=>hex.slice(1).match(/../g).map(x=>parseInt(x,16));
+const lum=a=>a.map(x=>{x/=255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4;}).reduce((n,v,i)=>n+v*[.2126,.7152,.0722][i],0);
+await fs.mkdir('output/region-colors',{recursive:true});const browser=await chromium.launch({headless:true,args:['--use-gl=angle','--use-angle=swiftshader']});const results=[];
+try{for(const viewport of [{width:320,height:568},{width:390,height:844},{width:1280,height:800}]){
+ const page=await browser.newPage({viewport,deviceScaleFactor:1});page.setDefaultTimeout(12000);const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.addInitScript(()=>{localStorage.setItem('ember-tips','false');localStorage.setItem('ember-reduced','true');});await page.goto('http://127.0.0.1:5173/#practice');await page.waitForFunction(()=>window.render_game_to_text&&JSON.parse(window.render_game_to_text()).world?.loadedMeshes>0&&!document.querySelector('#roll')?.disabled,{},{timeout:60000});await page.locator('#roll').click();await page.waitForFunction(()=>!document.querySelector('[data-item="d0"]').disabled);
+ const colors=[];for(const r of REGIONS){const style=await page.locator(`[data-item="d${DIE_REGIONS.indexOf(r.id)}"]`).evaluate(el=>({background:getComputedStyle(el).backgroundColor,image:getComputedStyle(el).backgroundImage,ink:getComputedStyle(el).color,label:getComputedStyle(el.querySelector('small')).color}));const values=rgb(r.color);assert.equal(style.background,`rgb(${values.join(', ')})`);assert.equal(style.image,'none');assert.equal(style.label,style.ink);const ink=style.ink.match(/\d+/g).map(Number);const contrast=(lum(values)+.05)/(lum(ink)+.05);assert(contrast>=4.5,`${r.id} label contrast ${contrast}`);colors.push({region:r.id,hex:r.color,contrast});}
+ await page.screenshot({path:`output/region-colors/${viewport.width}-dice.png`});await assignBrowser(page);await page.locator('#lock').click();if(await page.locator('#accept-choice').isVisible())await page.locator('#accept-choice').click();await page.locator('#pool-0').click();await page.locator('#choose').click();await page.locator('[data-item="d0"]').click();await page.locator('#tray-toggle').click();await page.locator('#camera-key').click();await page.locator('#fit').click();await page.locator('#camera-key').click();
+ const targets=await page.evaluate(()=>JSON.parse(window.render_game_to_text()).targets);const pixels=PNG.sync.read(await page.screenshot({path:`output/region-colors/${viewport.width}-board.png`,timeout:60000}));
+ for(const r of REGIONS){const expected=rgb(r.color),cells=targets.filter(t=>CELLS.some(c=>c.id===t.id&&c.region===r.id&&!c.resource));let matches=0;for(const c of cells)for(let dy=-5;dy<=5;dy++)for(let dx=-5;dx<=5;dx++){const x=Math.round(c.x)+dx,y=Math.round(c.y)+dy;if(x<0||x>=pixels.width||y<0||y>=pixels.height)continue;const i=(y*pixels.width+x)*4;if(expected.every((v,k)=>Math.abs(pixels.data[i+k]-v)<=1))matches++;}assert(matches>0,`${r.id} rendered face matches ${r.color}`);colors.find(x=>x.region===r.id).matchingBoardPixels=matches;}
+ assert.deepEqual(errors,[]);results.push({viewport,colors,errors});await page.close();console.log('Region colours passed',viewport.width);
+}await fs.writeFile('output/region-colors/results.json',JSON.stringify(results,null,2));}finally{await browser.close();}

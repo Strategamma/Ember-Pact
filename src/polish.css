@@ -1,0 +1,63 @@
+/* Retain the native controls, colour tokens and illustrated frames. */
+#app :is(.phase,#tray-content,#map-actions,#coach) {
+  background:linear-gradient(153deg,#24423e,#102927 76%);
+  box-shadow:inset 0 1px #ffe7a930,0 2px 3px #030d11aa,0 10px 22px #04171959;
+}
+#app .phase .eyebrow {color:#efd29d;letter-spacing:.075em}
+#app .phase strong {text-shadow:0 2px 3px #051917}
+#app :is(.region-strength,.region-reward,.score-totals,.pool-tab){font-variant-numeric:tabular-nums}
+#app .region {box-shadow:inset 0 2px 0 var(--region),0 2px 2px #051512aa,0 5px 9px #05191852}
+#app .region .socket:is(.red,.blue) {text-shadow:0 1px #000;box-shadow:0 0 3px #f8dfaa70}
+#app .player.blue {background:linear-gradient(156deg,#30596b,#122b38 78%)}
+#app .player.blue.active {border-color:#ace5f5;box-shadow:inset 0 0 0 2px #2c6375,0 0 12px #86dcff50}
+#app .player.active .score-totals {color:#fff4d4;text-shadow:0 1px 2px #061410}
+#app .die:not(.tile) {
+  box-shadow:inset 0 2px 0 #ffffff5e,inset 0 -3px 0 #12242660,inset 0 0 0 1px #fff3cf50,0 2px 0 #071c1b,0 4px 5px #061a1a80;
+}
+#app .die.selected {outline:2px solid #abfff2;box-shadow:inset 0 0 0 2px #fff8,0 0 11px #68ead590}
+#app .pool.chosen {outline-color:#a2f7d8;background:linear-gradient(100deg,#2f7767a6,#13382fbd);box-shadow:inset 0 0 14px #77f8db24}
+#app button.primary:enabled,#sheet button.primary:enabled {
+  color:#fff4d6;border-color:#c19a68;text-shadow:0 1px 2px #011610;
+  background:linear-gradient(174deg,#327460 0%,#205341 49%,#123e35 52%,#245344);
+  box-shadow:inset 0 1px 0 #d5ffe362,inset 0 -2px 0 #052f25,0 2px 2px #0006;
+}
+#app button.primary:enabled::before {opacity:.32}
+#app button.primary:disabled {filter:saturate(.35);opacity:.62}
+#app #map-actions b {color:#ffdda0}
+#app #map-actions small {color:#e3f5e7}
+#app .relic-flight {
+  position:absolute;width:13px;height:13px;pointer-events:none;
+  background:linear-gradient(120deg,#fff8cf 25%,#ffca51 26% 60%,#ca671e 61%);
+  border:1px solid #ffe5a4;box-shadow:0 0 8px #ffc75a,0 0 17px #ffc75a80;
+}
+#app .game-spark.victory-ember {width:5px;height:9px;border-radius:70% 0;box-shadow:0 0 6px #ffc77a70}
+@keyframes tribute-roll {
+  0% {transform:perspective(210px) translateY(-6px) rotateX(-155deg) rotateZ(-18deg) scale(.83)}
+  48% {transform:perspective(210px) translateY(2px) rotateX(20deg) rotateZ(8deg) scale(1.02,.92)}
+  72% {transform:perspective(210px) translateY(-3px) rotateX(-8deg) rotateZ(-4deg)}
+  100% {transform:none}
+}
+@keyframes decree-turn {
+  from {opacity:.25;transform:perspective(200px) rotateY(84deg)}
+  to {opacity:1;transform:none}
+}
+@keyframes sheet-entry {
+  from {opacity:.35;translate:0 10px}
+  to {opacity:1;translate:0 0}
+}
+@media(prefers-reduced-motion:no-preference) {
+  html:not(.reduced-motion) #app .assignment-source.rolling .die:not(.tile) {
+    animation:tribute-roll 480ms cubic-bezier(.22,.67,.34,1) calc(var(--roll-order,0)*22ms) both;
+  }
+  html:not(.reduced-motion) #app .assignment-source.rolling .tile {animation:decree-turn 320ms ease-out 220ms both}
+  html:not(.reduced-motion) :is(#sheet[open],#play-shell:not([hidden]) .mode-card) {animation:sheet-entry .18s ease-out}
+  html:not(.reduced-motion) :is(#home-shell,#play-shell) button {transition:scale .13s ease,filter .13s ease}
+  html:not(.reduced-motion) :is(#home-shell,#play-shell) button:enabled:active {scale:.975}
+}
+@media(hover:hover) {
+  :is(#sheet,#app,#play-shell,#home-shell) button:enabled:hover {filter:brightness(1.1)}
+}
+#app #game-fx .travelling {
+  position:absolute;pointer-events:none;margin:0;animation:none;transition:none;
+  box-shadow:0 5px 9px #03131088,inset 0 2px #fff6;
+}

@@ -1,0 +1,25 @@
+# Optional paid alternative to render.yaml. Use only one blueprint.
+services:
+  - type: web
+    name: ember-pact-rooms
+    runtime: node
+    plan: starter
+    numInstances: 1
+    disk:
+      name: ember-rooms
+      mountPath: /var/data
+      sizeGB: 1
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "24.14.0"
+      - key: HOST
+        value: 0.0.0.0
+      - key: ROOMS_ONLY
+        value: "true"
+      - key: ALLOWED_ORIGINS
+        value: https://decadenceinc.com,https://www.decadenceinc.com
+      - key: ROOM_DB
+        value: /var/data/ember-rooms.sqlite

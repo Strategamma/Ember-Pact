@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<title>Ember Pact</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:#09202c;color:#ffdfa0;text-align:center}
+header,footer{background:linear-gradient(#173d42,#091c29);padding:8px;border-bottom:2px solid #ad7638}
+header{font:900 24px/1.1 PactDisplay,serif;text-shadow:0 2px #381b1a}
+canvas{width:100%;height:100%;display:block;touch-action:none}
+footer{border-top:2px solid #ad7638;border-bottom:none;padding-bottom:max(12px,env(safe-area-inset-bottom))}
+nav{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;max-width:780px;margin:auto}
+output{display:block;font:16px PactReading,sans-serif;margin-bottom:8px}
+button{background:linear-gradient(#2b6262,#113741);border:1px solid #dca85c;box-shadow:inset 0 2px #ffffff40,0 3px #523025;border-radius:10px;color:#fff2ce;font:16px PactAction,sans-serif;min-height:44px;cursor:pointer}
+button:hover{filter:brightness(1.22)}
+button[aria-pressed=true]{background:linear-gradient(#ffe79b,#e09942);color:#411e18}
+button:active{transform:translateY(2px)}
+@media(max-width:660px){nav{grid-template-columns:repeat(3,1fr)}}
+@media(max-height:500px){header{padding:2px}nav{grid-template-columns:repeat(6,1fr)}button{font-size:14px}}
+header{display:flex;justify-content:center;gap:clamp(12px,5vw,44px);align-items:center;font:400 23px PactAction,sans-serif;text-shadow:0 2px #051820}
+header span{font:700 15px PactReading,sans-serif;display:flex;align-items:center;gap:8px;color:#ffb199}
+header span:last-child{color:#83d6ff}
+header b{font:400 22px PactAction,sans-serif}
+#island-demo footer nav button[aria-pressed],#island-demo .hex-prompt button{font:700 15px/1.1 PactReading,sans-serif!important;letter-spacing:0;text-shadow:none}
+#island-demo footer nav button[aria-pressed=true]{text-shadow:none}
+body footer output{font:700 15px/1.25 PactReading,sans-serif;color:#f9eaca}
+body .hex-prompt[hidden]{display:none}
+.hex-prompt button{min-width:44px;border-radius:12px}
+.hex-prompt button:last-child{background:linear-gradient(#287d63,#0c433a);padding-inline:12px}
+</style>
+<body id="island-demo">
+<header><span aria-label="Red clan"><b id="red">0</b></span>Ember Pact<span aria-label="Blue clan"><b id="blue">0</b></span></header>
+<canvas aria-label="Drag to explore the island"></canvas>
+<div class="hex-prompt" hidden><button aria-label="Cancel placement">✕</button><button>✓ Place 3</button></div>
+<footer><output aria-live="polite"></output><div class="scene-bar"><button id="scenes" aria-expanded="false" aria-controls="scene-list">Scenes</button><button id="try-placement">Place a tile</button><button id="reset" aria-label="Fit whole island"></button></div><nav id="scene-list" aria-label="Preview scenes">
+<button>Unclaimed</button><button>Red leads</button><button>Tie</button><button>Takeover</button><button>All regions</button><button>Placement</button>
+</nav></footer>
+<script type="module">
+import {createWorld} from '../src/world.js';
+import '../src/hex-prompt.css';
+import {anchorPrompt} from '../src/hex-prompt.js';
+import {createPractice,projected} from '../src/rules.js';
+import {CELLS,REGIONS} from '../src/data.js';
+import '../src/lettering.css';
+import {icon} from '../src/controls.js';
+import {art} from '../src/phone.js';
+import './island-mobile.css';
+for(const clan of ['red','blue'])document.querySelector('#'+clan).insertAdjacentHTML('beforebegin',art(clan));
+const scenes=document.querySelector('#scenes'),place=document.querySelector('#try-placement'),fit=document.querySelector('#reset');
+scenes.innerHTML=icon('flag')+'Scenes'+icon('up');
+place.innerHTML=icon('hex')+'Place a tile';
+fit.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 9V4H9M15 4H21V9M21 15V20H15M9 20H3V15"/><circle cx="12" cy="12" r="3"/></svg>';
+function toggleScenes(open){scenes.setAttribute('aria-expanded',String(open))}
+scenes.onclick=()=>toggleScenes(scenes.getAttribute('aria-expanded')!=='true');
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('footer'))toggleScenes(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleScenes(false)});
+place.onclick=()=>{w.fit();review(5)};
+fit.onclick=()=>{toggleScenes(false);w.fit()};
+const c=document.querySelector('canvas'),s=createPractice();
+await document.fonts.load('155px PactAction','0123456');
+const prompt=document.querySelector('.hex-prompt'),status=document.querySelector('output');
+let legal=[],selected=null;
+function position(){
+  if(selected)anchorPrompt(prompt,w,[selected],c.getBoundingClientRect());
+}
+const w=await createWorld(c,id=>{
+  if(!legal.includes(id))return;
+  selected=id;
+  paint();
+},()=>c.getBoundingClientRect(),position,()=>matchMedia('(prefers-reduced-motion: reduce)').matches);
+const paid=new Set();
+function paint(){
+  prompt.hidden=!selected;
+  w.update(s,legal,selected,[],[],paid);
+  position();
+  document.querySelector('#red').textContent=projected(s,0);
+  document.querySelector('#blue').textContent=projected(s,1);
+  if(selected)status.textContent=paid.has(selected)?'Sunstone Peaks · Costs 1 New start':'Sunstone Peaks · Free placement';
+}
+prompt.firstElementChild.onclick=()=>{selected=null;paint();status.textContent=descriptions[5]};
+prompt.lastElementChild.onclick=()=>{
+  if(!selected)return;
+  const id=selected;
+  s.board[id]={owner:0,value:3};
+  legal=[];selected=null;
+  paint();w.popCells([id],new Map([['yellow',0]]));
+  status.textContent='Red leads Sunstone Peaks · 5–2';
+};
+const buttons=document.querySelectorAll('nav button');
+new ResizeObserver(()=>w.resize()).observe(c);
+const descriptions=['Six regions await a claim','Sunstone Peaks · Red leads 2–0','Sunstone Peaks · Tied 2–2','Sunstone Peaks · Blue leads 3–2','Drag to explore · Pinch to zoom','Tap an outlined hex in Sunstone Peaks'];
+function review(n){
+ toggleScenes(false);
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));
+ document.querySelector('output').textContent=descriptions[n];
+ s.board={};
+ for(const [i,r] of REGIONS.entries()){
+   if(!n||n<4&&i!==1)continue;
+   let cells=CELLS.filter(a=>a.region===r.id&&!a.resource);
+   s.board[cells[3].id]={owner:0,value:2};
+   if(n===3)s.board[cells[5].id]={owner:1,value:1};
+   if(n>1)s.board[cells[7].id]={owner:1,value:n===2?2:n===3?2:1+i%3};
+ }
+ selected=null;paid.clear();
+ s.effects=[{type:'place',value:3}];
+ legal=n===5?CELLS.filter(a=>a.region==='yellow'&&!s.board[a.id]).map(a=>a.id):[];
+ legal.slice(4).forEach(id=>paid.add(id));
+ paint();
+ if(n===3)w.popCells([CELLS.filter(a=>a.region==='yellow'&&!a.resource)[5].id],new Map([['yellow',1]]));
+}
+buttons.forEach((b,n)=>b.onclick=()=>review(n));
+review(4);
+</script>

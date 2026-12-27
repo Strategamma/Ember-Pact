@@ -1,0 +1,14 @@
+{
+  "name":"Ember Pact",
+  "short_name":"Ember Pact",
+  "id":"./",
+  "scope":"./",
+  "start_url":"./",
+  "display":"standalone",
+  "background_color":"#102d30",
+  "theme_color":"#192827",
+  "icons":[
+    {"src":"ember-192.png","sizes":"192x192","type":"image/png"},
+    {"src":"ember-512.png","sizes":"512x512","type":"image/png"}
+  ]
+}

@@ -1,0 +1,39 @@
+body.hud-workshop{height:auto;min-height:100dvh;overflow:auto;background:#102922;color:#efe1c0;font:14px/1.5 system-ui}
+.hud-workshop main{max-width:1440px;margin:auto;padding:max(16px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+.workshop-head{max-width:700px}.workshop-head h1{font:700 clamp(28px,5vw,46px) Georgia;margin:8px 0;color:#ffe0a2}.workshop-head>p:first-child{letter-spacing:2px;font-size:11px;color:#ccb47b}.workshop-head p{margin:8px 0;text-wrap:pretty}
+.hud-workshop a{color:#ffe0a2;display:inline-flex;align-items:center;min-height:44px}
+.workshop-tools,.move-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0}
+.hud-workshop :is(button,select){min-height:44px;min-width:44px;font:13px system-ui;padding:8px 12px;color:#f6e6c3;background:#2e4737;border:1px solid #a98d57;border-radius:6px}
+.hud-workshop button[aria-pressed=true]{outline:2px solid #ffe0a2;outline-offset:-4px;background:#536044}
+.hud-workshop :focus-visible{outline:3px solid #b8fff0;outline-offset:2px}
+.move-tools select{max-width:100%;flex:0 1 220px}.move-tools label{font-size:12px}
+#workshop-status{min-height:42px;font-size:12px;color:#c6ddcb}
+.stage-scroll{max-width:100%;overflow:auto;border:1px solid #6a815d;border-radius:12px;background:#0c201a;overscroll-behavior:contain;scroll-padding:10px}
+#app.workshop-stage{position:relative;inset:auto;margin:auto;min-height:900px;pointer-events:auto;overflow:hidden;background:radial-gradient(ellipse at 45% 35%,#577b4d55,transparent 45%),linear-gradient(145deg,#234e43,#173d34);isolation:isolate}
+.workshop-stage::before{content:'LAYOUT SANDBOX · SAMPLE STATE';position:absolute;left:20px;top:205px;font:11px system-ui;letter-spacing:2px;color:#c3dab080;pointer-events:none}
+#app .kit-piece{position:absolute;min-width:44px;padding:0;isolation:isolate;overflow:visible}
+#app .piece-handle{width:100%;min-height:44px;padding:4px 8px;border:1px dashed #e3c58099;border-radius:5px 5px 0 0;background:#0d241be8;color:#e3c580;font:11px system-ui;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;text-align:left}
+#app .piece-handle.dragging{cursor:grabbing}
+#app .selected-piece>.piece-handle{border-style:solid;color:#fff1b9;background:#4c5c3c}
+#app .piece-content{min-width:0}
+#app .piece-content>:is(.board-strip,.camera-controls,#map-actions){position:relative;inset:auto;left:auto;right:auto;top:auto;bottom:auto;transform:none;margin:0;max-width:100%;width:auto;pointer-events:auto}
+#app .piece-content>.player{width:100%;max-width:none}
+#app .piece-content>.phase{width:100%;min-height:58px}
+#app .piece-content>#coach{width:100%;margin:0}
+#app .piece-content>#tray-content{max-height:none;padding:12px;overflow:visible}
+#app .piece-content>#map-actions{display:block;visibility:visible}
+#app .piece-content>.camera-controls>div{grid-template-columns:repeat(2,44px)}
+#app .piece-content>.board-strip{display:flex;gap:5px;flex-wrap:wrap}
+#app .piece-content>.board-strip button{padding:6px 8px}
+#app .piece-content .region-panel{margin:0}
+#app .piece-content #regions{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+#app .piece-content .region-heading{display:block;font:8px system-ui;text-align:center;min-height:16px}
+#app .piece-content>.direct-choices{display:block;padding:0;overflow:visible}
+#app .piece-content>.direct-choices button{width:100%;min-height:130px;max-width:none;display:flex;flex-direction:column;align-items:flex-start;gap:7px;padding:12px;text-align:left}
+#app .piece-content>.primary{width:100%}
+.asset-library{margin-top:24px}.asset-library>p{max-width:700px}.asset-library h2{font:700 28px Georgia;color:#ffe0a2}
+#asset-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:12px;margin-top:12px}
+#asset-grid article{border:1px solid #a98d5766;border-radius:10px;padding:14px;background:#20392e;overflow-wrap:anywhere}
+#asset-grid img{display:block;object-fit:contain;background:conic-gradient(#ffffff0b 25%,transparent 0 50%,#ffffff0b 0 75%,transparent 0) 0 0/12px 12px}
+#asset-grid h3{font:700 14px system-ui;margin:8px 0}#asset-grid p{font-size:12px;margin:6px 0}
+@media(max-width:400px){.move-tools label{width:100%}.move-tools select{flex:1 1 100%}.workshop-tools button{flex:1}.hud-workshop main{padding-inline:8px}}

@@ -1,0 +1,50 @@
+#island-demo{--atlas:url('../design/ember-pact/A05-phone-full.png');background:#071b24}
+#island-demo header{
+  padding:calc(4px + env(safe-area-inset-top)) 12px 5px;gap:clamp(14px,5vw,38px);
+  background:radial-gradient(ellipse at top,#21414b,#081a24 78%);
+  font:900 clamp(24px,6vw,30px)/1 var(--legend);text-shadow:var(--carved);
+  border-bottom:1px solid #c99c54
+}
+#island-demo header span{
+  display:flex;gap:4px;align-items:center;justify-content:space-between;
+  background:linear-gradient(110deg,#8c3324,#411e22);border:1px solid #c58956;
+  padding:0 10px 0 1px;height:38px;border-radius:20px 9px 9px 20px;
+  box-shadow:inset 0 2px #ffffff24,0 3px 4px #0007;color:#ffefce
+}
+#island-demo header span:last-child{flex-direction:row-reverse;border-radius:9px 20px 20px 9px;padding:0 1px 0 10px;background:linear-gradient(110deg,#102743,#12598b)}
+#island-demo header .art{background-image:var(--atlas);height:36px;mask-image:radial-gradient(ellipse,black 52%,transparent 78%)}
+#island-demo header b{font:400 23px var(--action);text-shadow:0 2px 2px #0008;min-width:17px}
+#island-demo footer{position:relative;background:linear-gradient(#12333c,#081a25);border-top:1px solid #ce9951}
+.scene-bar{display:none}
+@media(max-width:700px),(max-height:500px){
+  #island-demo footer{padding:6px max(9px,env(safe-area-inset-right)) max(11px,env(safe-area-inset-bottom)) max(9px,env(safe-area-inset-left))}
+  #island-demo footer output{margin-bottom:6px;font-size:13px;color:#ffe2a8}
+  .scene-bar{display:grid;grid-template-columns:1fr 1.26fr 46px;gap:8px;max-width:440px;margin:auto}
+  #island-demo .scene-bar button{display:flex;align-items:center;justify-content:center;gap:6px;
+    font:400 16px var(--action);padding:0 4px;color:#ffebbe;letter-spacing:0;
+    background:linear-gradient(#2b505a,#122b3a);box-shadow:0 3px #44331f,0 5px 7px #0008,inset 0 2px #ffffff30,inset 0 -3px #06131f70}
+  #island-demo .scene-bar #try-placement{color:#442012;text-shadow:0 1px #fff8;background:linear-gradient(#fff2a7,#ecaa47 72%,#ce792f);border-color:#ffdc88}
+  .scene-bar svg{width:20px;height:20px}
+  #scenes svg:last-child{width:14px}
+  #scenes[aria-expanded=true] svg:last-child{transform:rotate(180deg)}
+  #island-demo footer nav{display:none;position:absolute;bottom:100%;left:50%;transform:translateX(-50%);width:min(96vw,440px);padding:10px;
+    background:#0c242efa;border:1px solid #bd935a;border-radius:16px;box-shadow:0 -8px 28px #02121b6b}
+  #island-demo footer:has(#scenes[aria-expanded=true]) nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  #island-demo footer nav button[aria-pressed]{font-size:14px!important}
+}
+@media(max-height:500px) and (orientation:landscape){
+  #island-demo{grid-template-columns:minmax(0,1fr) 180px;grid-template-rows:auto 1fr}
+  #island-demo canvas{grid-area:1/1/3/2;min-height:0}
+  #island-demo header{grid-area:1/2;flex-wrap:wrap;gap:6px;font-size:21px;padding:10px 2px}
+  #island-demo header span{order:1}
+  #island-demo footer{grid-area:2/2;align-content:center}
+  .scene-bar{grid-template-columns:1fr 44px}
+  #island-demo .scene-bar #try-placement{grid-area:2/1/3/3}
+  #island-demo footer nav{bottom:0;left:auto;right:100%;transform:none;width:min(300px,100vw - 188px)}
+  #island-demo footer:has(#scenes[aria-expanded=true]) nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:370px) and (orientation:portrait){
+  #island-demo header{gap:8px;font-size:21px;padding-inline:5px;white-space:nowrap}
+  #island-demo header .art{height:30px}
+  #island-demo header span{height:34px}
+}

@@ -1,0 +1,147 @@
+/* All labels, touch targets and focus outlines remain native. The studio
+   supplies transparent renders of the same models used on the table. */
+.table-ready #home-shell .pact-emblem {
+  width:100%;height:clamp(68px,15dvh,148px);transform:none;margin-bottom:7px;
+  background:var(--model-crest) center/contain no-repeat;
+  filter:drop-shadow(0 6px 4px #0009) drop-shadow(0 0 20px #e5943840);
+}
+.table-ready .pact-emblem > *,.table-ready .pact-emblem::before{display:none}
+.table-ready #home-shell,.table-ready #play-shell{
+  background:radial-gradient(ellipse at 50% 30%,#12404170,#071f25cd 60%,#04141bf7),linear-gradient(#001c29ad,#051b26a1);
+}
+.table-ready #home-title{font-family:Georgia,serif;color:#ffe8af;text-shadow:0 1px #fff8c6,0 3px #b67834,0 5px #62331c,0 8px 12px #000a}
+.table-ready #home-title span{color:#ffc368}
+.table-ready #home-play>span:first-child,.table-ready .home-secondary button>span{
+  display:block;flex:none;width:36px;height:36px;font-size:0;
+  background:var(--model-crown) center/contain no-repeat;filter:drop-shadow(0 2px 2px #000a)
+}
+.table-ready #home-learn span{background-image:var(--model-boards)}
+.table-ready #home-settings span{background-image:var(--model-settings)}
+.table-ready #home-play{--plate:var(--model-ember)}
+.table-ready #play-shell .mode-pick{padding-inline:clamp(12px,4vw,21px)}
+.table-ready #play-shell .mode-pick>i:last-child{color:#ffe4a1}
+.table-ready #play-shell #play-bot{--plate:var(--model-lapis)}
+.table-ready #play-shell #play-practice{--plate:var(--model-jade)}
+.table-ready #play-shell #play-local{--plate:var(--model-ember)}
+.table-ready #play-shell .mode-pick small{color:#fff1d5}
+.table-ready #sheet{
+  background:radial-gradient(ellipse at top,#174148,#071e26 65%);
+  border:2px solid #c19453;border-radius:17px;
+  box-shadow:inset 0 0 0 2px #452919,inset 0 0 0 3px #ebc78a73,inset 0 0 20px #00161e,0 12px 44px #000a;
+}
+.table-ready #sheet .sheet-head{border-bottom:1px solid #d5aa636b;box-shadow:0 2px 0 #0005}
+.table-ready #sheet .sheet-head h1{color:#ffe2a1;text-shadow:0 2px #391e12}
+.table-ready #sheet :is(.spell,.land-line,.standing,.rival-card,.clan-tabs button,.journey-grid button),
+.table-ready #app #dock :is(.pool,.project-choices>button){
+  box-shadow:inset 0 2px 5px #0007,inset 0 -1px 0 #f0cd8654,0 2px 3px #0006;
+}
+.table-ready #app :is(#control-panel,#hud-top){
+  background:radial-gradient(ellipse at top,#154146,#061a22 80%);
+  box-shadow:inset 0 1px #dfb66e88,inset 0 -2px #c99a526e,0 4px 12px #0008;
+}
+.table-ready #app #dock .dice .die[data-material]:not(.tile),
+.table-ready #app .die[data-material]:is(.carried,.travelling):not(.tile),
+.table-ready #sheet .mini-die[data-mini]{
+  background:var(--piece) center/contain no-repeat;border:0;box-shadow:none;
+  color:transparent;text-shadow:none;filter:drop-shadow(0 3px 2px #000b);
+}
+.table-ready #app #dock .die[data-material]:not(.tile)>span,
+.table-ready #app .die[data-material]:is(.carried,.travelling):not(.tile)>span{opacity:0}
+.table-ready #app #dock .dice .die[data-material].tile,
+.table-ready #app .die.tile:is(.carried,.travelling){
+  background:transparent;border:0;box-shadow:none;
+  border-image:var(--model-lapis) 45 56 49 fill / 10px 10px 11px;
+}
+.table-ready #app #dock .dice .die[data-material]:is(.selected,[aria-pressed=true]){
+  filter:drop-shadow(0 0 4px #ffe39f) brightness(1.12);
+  outline:2px solid #ffe48e;outline-offset:1px;
+}
+.table-ready #app #dock .dice .die[data-material]:enabled:hover{filter:brightness(1.13) drop-shadow(0 4px 3px #000b)}
+.table-ready #app #dock .dice .die[data-material][data-blocked]{filter:grayscale(.55) brightness(.79)}
+.table-ready #app #dock .rolling .dice .die.casting{background:none;position:relative;overflow:visible;animation:none!important}
+.cast-model{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+[data-prop=boards],[data-symbol=book]{--figure:var(--model-boards)}
+[data-prop=relics],[data-symbol=gem]{--figure:var(--model-relics)}
+[data-prop=progress]{--figure:var(--model-progress)}
+[data-symbol=settings]{--figure:var(--model-settings)}
+[data-symbol=treasure],#play-online [data-prop]{--figure:var(--model-treasure)}
+[data-symbol=crown]{--figure:var(--model-crown)}
+.table-ready :is(#app,#sheet,#play-shell) :is(.art[data-prop=boards],.art[data-prop=progress],.art[data-prop=relics],svg:is([data-symbol=gem],[data-symbol=settings],[data-symbol=crown],[data-symbol=treasure],[data-symbol=book])){
+  background:var(--figure) center/contain no-repeat!important;mask-image:none!important;
+  filter:drop-shadow(0 2px 1px #0009);
+}
+.table-ready :is(#app,#sheet) svg:is([data-symbol=gem],[data-symbol=settings],[data-symbol=crown],[data-symbol=treasure],[data-symbol=book]) path{display:none}
+.table-ready #sheet .gems span i,.table-ready :is(#app,#sheet) .power-card .crates i{
+  display:inline-block;width:100%;height:29px;font-size:0;background:var(--model-relics) center/contain no-repeat;
+  filter:grayscale(1) brightness(.67);
+}
+.table-ready :is(#app,#sheet) .power-card .crates i{background-image:var(--model-treasure);width:17px;height:17px}
+.table-ready #sheet .gems span:is(.taken,.upcoming) i,.table-ready :is(#app,#sheet) .power-card .crates .filled{filter:drop-shadow(0 0 3px #f7a62b88)}
+@media(max-height:680px){
+  .table-ready #home-shell .pact-emblem{height:64px}
+  .table-ready #home-shell .home-secondary button>span{width:25px;height:25px}
+}
+
+/* Inlaid sigils carry the same meaning in the guide, inventory and cards. */
+.table-ready .home-secondary span svg{display:none}
+.table-ready #sheet [data-symbol=spark]{--figure:var(--model-spark)}
+.table-ready #sheet [data-symbol=hex]{--figure:var(--model-hex)}
+.table-ready #sheet [data-symbol=flag]{--figure:var(--model-flag)}
+.table-ready #sheet svg:is([data-symbol=hex],[data-symbol=spark],[data-symbol=flag]){
+  background:var(--figure) center/contain no-repeat;
+  filter:drop-shadow(0 1px 1px #000a)
+}
+.table-ready #sheet svg:is([data-symbol=hex],[data-symbol=spark],[data-symbol=flag]) path{display:none}
+.table-ready #sheet .spell .seal-icon svg{height:29px;width:29px}
+.table-ready #sheet .spell .cost i{
+  height:13px;width:12px;border:0;background:var(--model-treasure) center/contain no-repeat;filter:grayscale(1) brightness(.64)
+}
+.table-ready #sheet .spell .cost i.lit{filter:drop-shadow(0 1px 2px #ec852a);box-shadow:none}
+.table-ready #sheet .spell .cost>span{gap:1px}
+.table-ready #sheet input:not([type=checkbox]){
+  background:#03171c;border:1px solid #bc8e54;border-radius:8px;
+  box-shadow:inset 0 4px 10px #0009,0 1px #fbe5a43d;color:#fff3d0;
+}
+.table-ready #sheet #room-code{text-align:center;text-transform:uppercase;font:800 23px Georgia;letter-spacing:.33em;padding-left:.85em}
+.table-ready #sheet .sheet-head #sheet-title{font:700 21px/1.1 Georgia,serif;color:#ffe6ad}
+.table-ready #sheet .sheet-head{--badge:var(--model-crest)}
+.table-ready #sheet:has(#nickname) .sheet-head{--badge:var(--model-settings)}
+.table-ready #sheet:has(#room-code) .sheet-head{--badge:var(--model-treasure)}
+.table-ready #sheet:has(.vault) .sheet-head{--badge:var(--model-relics)}
+.table-ready #sheet:has(.voyage) .sheet-head{--badge:var(--model-progress)}
+.table-ready #sheet:has(.clan-book,.lesson,.help-tabs) .sheet-head{--badge:var(--model-boards)}
+.table-ready #sheet:has(.triumph) .sheet-head{--badge:var(--model-crown)}
+.table-ready #sheet .sheet-head #sheet-title::before{
+  content:'';float:left;width:34px;height:32px;margin:-4px 8px 0 0;
+  filter:drop-shadow(0 2px 2px #000a);background:var(--badge) center/contain no-repeat
+}
+.table-ready :is(#app,#sheet) .triumph .standard::after{
+  width:43px;height:32px;transform:none;bottom:auto;top:-20px;
+  background:var(--model-crown) center/contain no-repeat;border:none;box-shadow:none;filter:drop-shadow(0 2px 2px #0009)
+}
+.table-ready :is(#app,#sheet) .triumph{padding-top:20px}
+.table-ready #app #game-fx .relic-flight{
+  width:25px;height:25px;background:var(--model-relics) center/contain no-repeat;
+  border:none;box-shadow:none;filter:drop-shadow(0 0 5px gold)
+}
+.table-ready #app #game-fx .relic-flight.crate{background-image:var(--model-treasure)}
+@media(max-width:370px){
+  .table-ready #home-shell .home-secondary button{gap:3px;padding-inline:5px}
+  .table-ready #home-shell .home-secondary b{font-size:13px}
+  .table-ready #sheet .sheet-head #sheet-title{font-size:18px}
+  .table-ready #sheet .sheet-head #sheet-title::before{width:24px;height:25px;margin-right:4px}
+  #app.paired #control-panel #dock .pools .pool .dice[data-count="5"] .die.tile{width:56px}
+  #app.paired #control-panel #dock .pools .pool .dice[data-count="5"] .die.tile>span{font-size:11px}
+  #app.paired #control-panel #dock .pools .pool .dice[data-count="6"]{gap:0}
+  #app.paired #control-panel #dock .pools .pool:has([data-count="6"]){grid-template-columns:32px 1fr;padding-right:0}
+  #app.paired #control-panel #dock .pools .pool .dice[data-count="6"] .die.tile{width:44px}
+}
+.table-ready #sheet .inspect-model{height:88px;margin:10px auto;background:var(--piece) center/contain no-repeat;filter:drop-shadow(0 5px 3px #0008)}
+.table-ready #sheet .pile-guide button[data-inspect]:not([data-inspect=tile]) svg:first-child{background:var(--piece) center/contain no-repeat!important}
+.table-ready #sheet .pile-guide button[data-inspect]:not([data-inspect=tile]) svg:first-child path{display:none}
+#sheet .example-piles{display:grid;grid-template-columns:1.2fr 1fr;gap:5px;text-align:center;margin:12px auto;color:#ffe3a8}
+#sheet .example-piles>div{padding:7px 3px;background:#02181c;border-radius:10px;box-shadow:inset 0 2px 5px #000b,0 1px #fdd48088}
+#sheet .example-piles span{display:flex;justify-content:center;gap:2px;margin-top:6px}
+#sheet .example-piles i{display:block;flex:1;max-width:44px;aspect-ratio:1;background:var(--piece) center/contain no-repeat}
+#sheet .example-piles small{grid-column:1/-1}
+.table-ready #sheet .help-die[style]{background:var(--piece) center/contain no-repeat;color:transparent;text-shadow:none;box-shadow:none;border:0}

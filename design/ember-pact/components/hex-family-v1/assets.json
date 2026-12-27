@@ -1,0 +1,100 @@
+{
+  "id": "A05-reusable-hex-family-v1",
+  "status": "awaiting visual/interaction review; no live integration",
+  "source": "Original procedural geometry/native SVG/CSS/JavaScript, REGIONS colours and CELLS coordinates from verified game data",
+  "generator": "Project-native geometry; no image generation or baked labels",
+  "assets": [
+    {
+      "id": "hex-green",
+      "file": "assets/hex-green.svg",
+      "bytes": 500,
+      "viewBox": "0 0 100 120",
+      "topFaceColour": "#708e5f",
+      "orientation": "pointy-top, shallow edge depth",
+      "pivot": "face centre50,54",
+      "rights": "Original project geometry"
+    },
+    {
+      "id": "hex-yellow",
+      "file": "assets/hex-yellow.svg",
+      "bytes": 500,
+      "viewBox": "0 0 100 120",
+      "topFaceColour": "#caa04b",
+      "orientation": "pointy-top, shallow edge depth",
+      "pivot": "face centre50,54",
+      "rights": "Original project geometry"
+    },
+    {
+      "id": "hex-pink",
+      "file": "assets/hex-pink.svg",
+      "bytes": 500,
+      "viewBox": "0 0 100 120",
+      "topFaceColour": "#9e78a7",
+      "orientation": "pointy-top, shallow edge depth",
+      "pivot": "face centre50,54",
+      "rights": "Original project geometry"
+    },
+    {
+      "id": "hex-white",
+      "file": "assets/hex-white.svg",
+      "bytes": 500,
+      "viewBox": "0 0 100 120",
+      "topFaceColour": "#c7bca0",
+      "orientation": "pointy-top, shallow edge depth",
+      "pivot": "face centre50,54",
+      "rights": "Original project geometry"
+    },
+    {
+      "id": "hex-orange",
+      "file": "assets/hex-orange.svg",
+      "bytes": 500,
+      "viewBox": "0 0 100 120",
+      "topFaceColour": "#bc704e",
+      "orientation": "pointy-top, shallow edge depth",
+      "pivot": "face centre50,54",
+      "rights": "Original project geometry"
+    },
+    {
+      "id": "hex-blue",
+      "file": "assets/hex-blue.svg",
+      "bytes": 500,
+      "viewBox": "0 0 100 120",
+      "topFaceColour": "#567f96",
+      "orientation": "pointy-top, shallow edge depth",
+      "pivot": "face centre50,54",
+      "rights": "Original project geometry"
+    }
+  ],
+  "assetBytes": 3000,
+  "layers": [
+    "exact solid region face",
+    "edge depth/bevel",
+    "legal + dashed cyan perimeter",
+    "hover / keyboard focus",
+    "number/block preview",
+    "red circle or blue diamond ownership, live0\u20133",
+    "resource available/collected/lost",
+    "blocked X",
+    "last move rim + triangle",
+    "loading / unavailable"
+  ],
+  "inputs": [
+    "tap preview then tap same target to confirm",
+    "Enter/Space activate; repeat keydown suppressed",
+    "Escape cancels",
+    "arrows within axial neighbours; Home/End; roving native-button grid",
+    "explicit Place/Cancel and target/size controls",
+    "native scroll and multi-touch; gestures suppress activation and clear draft"
+  ],
+  "performance": "One native button per tile; update validates atomically, preserves button/focus and skips equal-state SVG redraw. No animation loop.84board instances plus22library samples.",
+  "technical": "SVG/CSS rendering for review, not a new3D mesh; live Three.js hex GLB/world unchanged. Frame geometry and overlays remain separately reusable.",
+  "statesInGallery": 16,
+  "ruleAuthority": "Only caller/engine determines legality and commits. Demo legalCells uses committed fixture tokens. Preview never enters rule board.",
+  "integrationLimits": [
+    "Full linked shapes/resources/round engine remain in existing game, not reimplemented here",
+    "Review resource icons are functional symbols, final prop art pending",
+    "No custom map camera or gamepad adapter; native map scrolling plus size controls",
+    "No physical-phone/Safari/screen-reader acceptance yet",
+    "No live game integration or production entry-point addition"
+  ]
+}

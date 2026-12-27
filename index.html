@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#192827"><title>Ember Pact</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./ember-192.png"></head>
+<body>
+  <canvas id="world" aria-label="Three-dimensional island. Use Choose hex for an accessible list of legal placements."></canvas>
+  <main id="home-shell" aria-labelledby="home-title">
+    <div class="home-top"><span>DECADENCE INC</span><button id="home-about" class="home-info" aria-label="About Ember Pact">ⓘ</button></div>
+    <div class="home-content">
+      <div class="pact-emblem" aria-hidden="true"><span>●</span><i>✧</i><span>◆</span></div>
+      <p class="home-kicker">TWO CLANS. ONE ANCIENT PACT.</p>
+      <h1 id="home-title">EMBER<br><span>PACT</span></h1>
+      <p class="home-tagline">Divide the tribute.<br>Make the choice. Claim the island.</p>
+      <div class="home-actions">
+        <button id="home-play" class="home-play"><span aria-hidden="true">⬡</span><span><b>PLAY</b><small id="home-play-caption">Choose how to play</small></span><span aria-hidden="true">›</span></button>
+        <button id="home-new" class="home-new" hidden>Choose another mode</button>
+        <div class="home-secondary"><button id="home-learn"><span aria-hidden="true">♜</span><b>Tutorial</b></button><button id="home-settings"><span aria-hidden="true">⚙</span><b>Settings</b></button><button id="home-install"><span aria-hidden="true">↓</span><b>Install game</b></button></div>
+      </div>
+      <p id="home-note" class="home-note">Local practice · One round · Share a device</p>
+      <p id="home-greeting" class="home-greeting"></p>
+    </div>
+    <footer class="home-footer"><span>Split wisely. Choose boldly.</span><small>Early playable edition</small></footer>
+  </main>
+  <main id="play-shell" aria-labelledby="play-title" hidden>
+    <header class="play-top"><button id="play-back" aria-label="Back to Home">‹ <span>Home</span></button></header>
+    <section class="play-content">
+      <p class="home-kicker">THE ISLAND AWAITS</p>
+      <h1 id="play-title" tabindex="-1">Choose your pact</h1>
+      <div class="mode-grid">
+        <button id="play-bot" class="mode-pick"><span><b>Challenge Frost</b><small>Solo · Expert dragon</small></span><i>›</i></button>
+        <button id="play-local" class="mode-pick"><span><b>Shared-device duel</b><small>2 players · Pass the phone</small></span><i>›</i></button>
+        <button id="play-online" class="mode-pick"><span><b>Room duel</b><small>2 screens · Join with a word</small></span><i>›</i></button>
+        <button id="play-practice" class="mode-pick"><span><b>Guided tutorial</b><small>Learn by playing one round</small></span><i>›</i></button>
+      </div>
+      <p id="play-session-note" class="mode-session" hidden></p>
+      <p class="play-footnote">Local duels save on this device.</p>
+    </section>
+  </main>
+  <div id="app" hidden></div>
+  <dialog id="sheet" aria-labelledby="sheet-title"><div class="sheet-head"><button id="sheet-back" aria-label="Back to menu" hidden></button><h1 id="sheet-title"></h1><form method="dialog"><button class="icon" aria-label="Close" autofocus>×</button></form></div><div id="sheet-body"></div><form id="help-footer" method="dialog" hidden><div class="help-navigation"><button type="button" id="help-back" aria-label="Previous help topic">← Prev</button><small id="help-page" aria-live="polite"></small><button type="button" id="help-next" aria-label="Next help topic">Next →</button></div><button id="help-return" class="primary">BACK TO MY TURN</button></form></dialog>
+  <div id="load-error" hidden></div>
+  <script type="module" src="/src/main.js"></script>
+</body></html>

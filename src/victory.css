@@ -1,0 +1,195 @@
+/* End-of-duel ceremony. A scrollable ledger and fixed action shelf keep every
+   action in reach even on 320px phones. Effects never intercept input. */
+#sheet.victory-sheet[open]{display:flex;flex-direction:column;width:min(96vw,560px);height:min(96dvh,880px);max-height:96dvh;padding:0;overflow:hidden;border:2px solid #d6ae62;background:#071f28;box-shadow:inset 0 0 0 2px #482d18,0 18px 60px #000c}
+#sheet.victory-sheet[open] .sheet-head{flex:none;margin:0;padding:5px 12px;min-height:44px;border-bottom:1px solid #b98a47aa;background:linear-gradient(#17383e,#081e26)}
+#sheet.victory-sheet[open] .sheet-head h1{font-size:22px;line-height:1;text-align:center}
+#sheet.victory-sheet[open] .sheet-head::after{display:none}
+#sheet.victory-sheet #sheet-body{flex:1;min-height:0;padding:0;overflow:hidden;display:flex}
+#sheet.victory-sheet #sheet-body>div{width:100%}
+.victory-page{--clan:#fc8267;--clan-dark:#63251d;--clan-light:#ffe0b0;display:flex;flex-direction:column;min-height:0;position:relative;color:#fff1d5;background:radial-gradient(ellipse at 50% 0%,#8c5b3040,transparent 45%),#071b25}
+.victory-page.azure{--clan:#83d7ff;--clan-dark:#163f68;--clan-light:#dbf4ff}
+.victory-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 12px 12px;scrollbar-width:thin;scrollbar-color:#a77b48 #08212a}
+.victory-hero{isolation:isolate;position:relative;overflow:hidden;text-align:center;margin:0 -12px;padding:9px 16px 14px;background:radial-gradient(ellipse at 50% 34%,var(--clan-dark) 0%,#102c35 43%,#081d25 81%);border-bottom:1px solid #c79546}
+.victory-hero>*:not(.victory-rays,.victory-confetti){position:relative;z-index:1}
+.victory-rays{position:absolute;inset:-65% -45% -30%;z-index:-1;pointer-events:none;background:repeating-conic-gradient(from -12deg,#ffe2a62c 0deg 4deg,transparent 4deg 17deg);mask-image:radial-gradient(ellipse,#000 0%,transparent 58%);transform-origin:50% 50%}
+#sheet .victory-kicker{margin:0;color:#ffdf98;text-transform:uppercase;font:700 12px/1.15 var(--story);letter-spacing:.24em}
+.victory-medallion{width:clamp(106px,29vw,145px);aspect-ratio:1;display:grid;place-items:center;margin:17px auto 4px;isolation:isolate}
+.medal-ring{position:absolute;inset:5%;border-radius:50%;background:radial-gradient(circle at 40% 31%,#fffbe6 0%,#dca14f 5%,#724117 45%,#f9d684 51%,#5f351a 63%,#ffd597 67%,#97612f 76%);box-shadow:0 0 32px #ffd37d70,0 8px 12px #0008,inset 0 0 0 2px #ffdc93;z-index:-1}
+.medal-dragon{width:78%;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;border:2px solid #ffe19b;background:radial-gradient(circle at 45% 35%,var(--clan),var(--clan-dark) 68%,#10212d);box-shadow:inset 0 3px 12px #0009,0 3px 6px #28180e}
+#sheet .medal-dragon .art{height:84%;max-width:100%;mask-image:radial-gradient(ellipse,#000 62%,transparent 85%);filter:drop-shadow(0 4px 4px #000a)}
+.medal-crown{position:absolute;width:49%;height:40%;top:-12%;left:25%;display:grid;place-items:center;filter:drop-shadow(0 3px 3px #000a)}
+#sheet .medal-crown svg{width:100%;height:100%;color:#ffdf88}
+.medal-star{position:absolute;font-size:27px;color:#ffe1a1;text-shadow:0 0 12px #ffc14c;top:47%}
+.medal-star.left{left:-15%}.medal-star.right{right:-15%}
+#sheet .victory-hero h2{font-size:clamp(34px,9vw,49px);line-height:.95;letter-spacing:.015em;margin:3px auto 3px;color:#ffdf8e;text-shadow:0 2px #b77c37,0 4px #743f16,0 6px 7px #000c;overflow-wrap:anywhere}
+#sheet .victory-salute{margin:4px 0 8px;color:#fff0cc;font-size:14px}
+.victor-scoreboard{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);align-items:center;gap:3px;max-width:410px;margin:auto}
+.victor-stat{position:relative;display:grid;grid-template-columns:38px 1fr;grid-template-rows:auto 1fr auto;align-items:center;min-width:0;min-height:76px;padding:7px 6px;border:1px solid #648a94;border-radius:10px;background:linear-gradient(145deg,#173841,#081b23);box-shadow:inset 0 1px #ffffff25,0 4px 5px #0007;text-align:center}
+.victor-stat.scarlet{--player:#ff9c86}.victor-stat.azure{--player:#91d9ff}
+.victor-stat.champion{border-color:#ffe0a0;background:linear-gradient(145deg,var(--clan-dark),#162c32);box-shadow:inset 0 0 0 1px #eabc70,0 0 18px #ffd57c32,0 4px 4px #0008}
+#sheet .victor-stat .art{height:36px;grid-row:1/4;max-width:38px}
+.victor-stat span{font-size:12px;line-height:1.05;color:var(--player);overflow-wrap:anywhere}
+#sheet .victor-stat strong{font:400 clamp(29px,8vw,42px)/1 var(--action)!important;color:#fff1c5;text-shadow:0 2px #673b21,0 3px 4px #000}
+.victor-stat small{font-size:10px;color:#d9dbca;text-transform:uppercase;letter-spacing:.08em}
+.victor-versus{font-size:10px;color:#d1b785}
+.victory-ribbon{width:max-content;max-width:100%;margin:9px auto 0;padding:4px 15px;border:1px solid #e9bc65;background:linear-gradient(#b67b36,#784423);border-radius:3px;color:#fff1bc;font-size:12px;box-shadow:0 3px 4px #0006;text-shadow:0 1px #48280e}
+.victory-confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.victory-confetti i{position:absolute;left:var(--x);top:var(--y);width:5px;height:9px;background:linear-gradient(#fff7b6,#d18a2f);border-radius:1px;opacity:0;box-shadow:0 0 5px #ffd576}
+.victory-confetti i:nth-child(3n){background:var(--clan);width:4px;height:4px;box-shadow:0 0 8px var(--clan)}
+.victory-achievements{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:9px 0}
+.victory-achievements>div{display:grid;grid-template-columns:25px auto;grid-template-rows:auto auto;align-items:center;justify-content:center;gap:1px 3px;padding:6px 2px;border:1px solid #b18d5466;border-radius:7px;background:linear-gradient(#1b3a40,#0a232c);box-shadow:inset 0 1px #ffffff1a,0 2px 3px #0006}
+.victory-achievements svg{width:24px;height:24px;color:#f5c97b}
+#sheet .victory-achievements b{font:400 21px/1 var(--action)!important;color:#ffe6a8}
+.victory-achievements small{grid-column:1/-1;text-align:center;font-size:10px;color:#cddedb}
+.victory-ledger{margin:8px 0;padding:9px 10px;border:1px solid #b18d5480;border-radius:9px;background:linear-gradient(145deg,#12333b,#0a222b);box-shadow:inset 0 0 0 1px #0005}
+#sheet .victory-ledger h3{font-size:23px;color:#ffe0a1;margin:0 0 4px;line-height:1.15;text-shadow:0 2px #432714}
+.victory-line{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);align-items:center;border-bottom:1px solid #d7b37a25;padding:6px 0;gap:4px;font-size:13px}
+.victory-line>span{display:flex;gap:5px;align-items:center;min-width:0}
+.victory-line svg{width:21px;height:21px;color:#eac17c;flex:none}
+.victory-line>b{text-align:center;font-size:18px;font-variant-numeric:tabular-nums;color:#ffe4ad;overflow-wrap:anywhere}
+.victory-line>b.scarlet{color:#ff9e88}.victory-line>b.azure{color:#91dfff}
+.victory-line.victory-names>b{font-size:12px;line-height:1.1}
+.victory-total{background:#0003;border-bottom:1px solid #bc974b;border-radius:4px;padding:7px 4px}
+.victory-total>b{font-size:24px}
+#sheet .victory-verdict{margin:8px 0 0;font-size:13px;line-height:1.35;color:#e2d6bd}
+.victory-region i{width:12px;height:12px;border-radius:3px;border:1px solid #fff5;flex:none}
+.victory-region>span{min-width:0}.victory-region b{display:block;color:var(--tint);font-size:12px;overflow-wrap:anywhere}.victory-region small{display:block;font-size:10px;color:#a8c2c6}
+.victory-actions{flex:none;padding:8px 12px max(8px,env(safe-area-inset-bottom));border-top:1px solid #dcad5c;background:linear-gradient(#15353d,#071d26);box-shadow:0 -6px 18px #0007;z-index:2;display:grid;gap:6px}
+#sheet .victory-actions button{min-height:44px;width:100%;margin:0;padding:7px 9px;font-size:15px;justify-content:center;display:flex;align-items:center;gap:6px}
+#sheet .victory-actions .primary{color:#fff5cc;background:linear-gradient(#168963,#09513f);border:1px solid #f3cc79;border-radius:8px;box-shadow:inset 0 1px 2px #ffffff55,0 3px #563b1e}
+.victory-actions>div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#sheet #victory-room-status:not([hidden]){font-size:12px;text-align:center;margin:0;color:#cce4e4}
+@media(max-width:350px),(max-height:650px){.victory-medallion{width:96px;margin-top:12px}.victory-hero{padding-block:7px 9px}#sheet .victory-hero h2{font-size:32px}.victor-stat{min-height:65px;grid-template-columns:31px 1fr}#sheet .victor-stat .art{height:29px;max-width:31px}.victory-achievements{margin-block:7px}}
+@media(prefers-reduced-motion:no-preference){
+html:not(.reduced-motion) .victory-animate .victory-rays{animation:royal-rays 3.8s ease-out both}
+html:not(.reduced-motion) .victory-animate .victory-medallion{animation:royal-rise .8s cubic-bezier(.17,.75,.25,1.2) both}
+html:not(.reduced-motion) .victory-animate .medal-crown{animation:royal-crown .8s .3s cubic-bezier(.22,.7,.22,1.2) both}
+html:not(.reduced-motion) .victory-animate .victory-hero h2{animation:royal-title .55s .35s ease-out both}
+html:not(.reduced-motion) .victory-animate .victor-stat{animation:royal-score .55s .65s ease-out both}
+html:not(.reduced-motion) .victory-animate .victory-ribbon{animation:royal-title .5s .95s ease-out both}
+html:not(.reduced-motion) .victory-animate .victory-confetti i{animation:royal-confetti 2.5s calc(.45s + var(--delay)) ease-out both}
+html:not(.reduced-motion) .victory-animate .victory-achievements>div{animation:royal-score .45s .95s ease-out both}
+html:not(.reduced-motion) .victory-animate .victory-line[style]{animation:royal-row .5s calc(1.1s + var(--row)*.09s) ease-out both}
+}
+@keyframes royal-rise{from{opacity:0;transform:scale(.4) translateY(22px) rotate(-12deg)}68%{opacity:1;transform:scale(1.08) rotate(3deg)}to{opacity:1;transform:none}}
+@keyframes royal-crown{from{opacity:0;transform:translateY(-45px) rotate(-20deg)}70%{opacity:1;transform:translateY(3px) rotate(5deg)}to{opacity:1;transform:none}}
+@keyframes royal-rays{from{opacity:0;transform:rotate(-40deg) scale(.75)}30%{opacity:1}to{opacity:.75;transform:rotate(22deg) scale(1.05)}}
+@keyframes royal-title{from{opacity:0;transform:translateY(10px) scale(.88)}to{opacity:1;transform:none}}
+@keyframes royal-score{from{opacity:0;transform:translateY(9px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes royal-row{from{opacity:.25;transform:translateX(-7px)}to{opacity:1;transform:none}}
+@keyframes royal-confetti{0%{opacity:0;transform:translate(0,30px) scale(.5)}15%{opacity:1}60%{opacity:.9;transform:translate(var(--dx),var(--dy)) rotate(var(--spin))}100%{opacity:0;transform:translate(var(--dx),90px) rotate(500deg)}}
+#sheet .victory-actions button svg{width:22px!important;height:22px!important;flex:0 0 22px;max-width:22px;max-height:22px}
+#sheet .victory-actions button{height:auto;max-height:54px}
+#sheet #victory-chronicle{display:block;width:100%;min-height:44px;margin-top:8px;font-size:14px}
+/* Second-pass coronation stage: a trophy room, not a long report. */
+#sheet.victory-sheet[open]{width:min(98vw,610px);height:min(98dvh,870px);max-height:98dvh}
+#sheet.victory-sheet[open] .sheet-head{padding:4px 12px;min-height:44px}
+#sheet .victory-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:6px 9px 7px;flex:none;border-bottom:1px solid #b68c4c78;background:linear-gradient(#153e44,#09242c);z-index:3}
+#sheet .victory-tabs button{min-width:0;min-height:44px;display:flex;align-items:center;justify-content:center;gap:4px;margin:0;padding:5px 4px;font-size:14px;line-height:1.03;color:#d7e7df;border:1px solid #94744c;border-radius:6px;background:linear-gradient(#23434a,#103039);box-shadow:inset 0 1px #ffffff2d,0 2px #412d1b}
+#sheet .victory-tabs button[aria-selected=true]{color:#fff1b3;border:1px solid #ffda79;background:linear-gradient(#526346,#263a27);box-shadow:inset 0 1px #ffda7e99,0 2px #cc9846}
+#sheet .victory-tabs svg{width:20px;height:20px;flex:none;color:#ffdf92}
+#sheet .victory-view[hidden]{display:none!important}
+#sheet .victory-page{--clan-light:#ffbf79;--clan-dark:#7b3029}
+#sheet .victory-page.azure{--clan-light:#8ce0ff;--clan-dark:#1d5583}
+#sheet .victory-hero{padding:10px 12px 15px;background:radial-gradient(ellipse at 50% 29%,var(--clan-dark),#102d39 54%,#041923 94%);border-bottom:2px solid #d3a34d}
+.victory-rays{inset:-35% -35% -20%;background:repeating-conic-gradient(from -10deg,#ffedb635 0deg 5deg,transparent 5deg 18deg);mask-image:radial-gradient(ellipse,#000 2%,transparent 70%)}
+#sheet .victory-banner{position:absolute;z-index:0;top:0;width:40px;height:105px;clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);background:linear-gradient(90deg,#713b1d,#e5b45c 7%,var(--clan-dark) 12%,var(--clan) 50%,var(--clan-dark) 88%,#e5b45c 93%,#713b1d);box-shadow:0 7px 14px #000;opacity:.85;pointer-events:none}
+#sheet .victory-banner.left{left:7%;transform:rotate(7deg);transform-origin:top}
+#sheet .victory-banner.right{right:7%;transform:rotate(-7deg);transform-origin:top}
+.victory-banner i{display:block;width:100%;height:75%;background:var(--model-crest) center/90% auto no-repeat;filter:drop-shadow(0 2px 2px #0009)}
+#sheet .victory-kicker{font:400 clamp(25px,7.2vw,36px)/.95 var(--action)!important;color:#ffdc83;letter-spacing:.06em;text-shadow:0 2px #a46925,0 4px #602d16,0 6px 7px #0009;text-transform:uppercase;margin:2px 0 5px}
+.victory-medallion{width:clamp(125px,35vw,183px);margin:20px auto 16px;filter:drop-shadow(0 8px 8px #0006)}
+.medal-ring{inset:3%;border:2px solid #ffe2a6;box-shadow:0 0 0 2px #a7652f,0 0 0 5px #ffc47777,0 0 38px var(--clan-light),inset 0 0 0 2px #fff0bf}
+.medal-dragon{width:85%;border:3px solid #ffcc73;box-shadow:inset 0 0 14px #061728,0 3px 7px #45210e;background:radial-gradient(circle at 42% 35%,var(--clan-light),var(--clan-dark) 73%,#071d27)}
+#sheet .medal-dragon .art{height:91%;mask-image:radial-gradient(ellipse,#000 68%,transparent 90%);filter:drop-shadow(0 4px 3px #00111a)}
+.medal-crown{width:53%;height:45%;left:23%;top:-16%;z-index:3}
+.medal-pedestal{position:absolute;width:86%;height:25%;bottom:-9%;z-index:-2;clip-path:polygon(13% 0,87% 0,100% 48%,100% 90%,0 90%,0 48%);background:linear-gradient(#fff0ac,#ba7e36 20%,#683b18 28%,#e2b057 48%,#563219 53%,#9b6a35 80%,#2b1a11);box-shadow:0 4px 6px #000}
+#sheet .victory-hero h2{font-size:clamp(30px,8.5vw,48px);line-height:1;max-width:98%;color:#fff0ba}
+#sheet .victory-salute{font-size:13px;margin:3px 0 8px}
+.victor-scoreboard{gap:6px;grid-template-columns:minmax(0,1fr) 19px minmax(0,1fr)}
+.victor-stat{grid-template-columns:42px 1fr;min-height:81px;background:linear-gradient(145deg,#25454c,#081b23);border:2px solid #446b75}
+.victor-stat.champion{border:2px solid #ffd783;box-shadow:inset 0 0 0 1px #9c5d28,0 6px #55321c,0 0 20px #ffcf6d60;background:linear-gradient(145deg,var(--clan-dark),#122b32)}
+#sheet .victor-stat strong{font-size:clamp(30px,9vw,46px)!important}
+.victor-stat span{font-size:12px}
+.victory-ribbon{font-size:13px;color:#fff0c1;padding:5px 20px;border-radius:3px;box-shadow:inset 0 1px #fff1aa,0 3px 4px #000a}
+.victory-territories{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:9px 0 2px;padding:0 3px}
+.victory-region-medal{height:38px;position:relative;display:grid;place-items:center;isolation:isolate;border-radius:8px;background:linear-gradient(#1b3a40,#071a23);border:1px solid #537078}
+.victory-region-medal::before{content:'';position:absolute;inset:3px;border:1px solid var(--tint);border-radius:5px;opacity:.45}
+#sheet .victory-region-medal .art{height:26px;max-width:90%;filter:grayscale(.8) brightness(.65)}
+#sheet .victory-region-medal.held{border-color:#f7d177;box-shadow:0 0 7px #ffcd6a55;background:radial-gradient(ellipse,var(--tint),#122c35 82%)}
+#sheet .victory-region-medal.held .art{filter:drop-shadow(0 2px 2px #0008)}
+.victory-region-medal>i:last-child:not(.art){position:absolute;bottom:-3px;right:1px;font-style:normal;color:#fff5ba;background:#985e23;border:1px solid #ffdc92;border-radius:50%;font-size:10px;line-height:13px;width:14px;text-align:center}
+.victory-achievements{margin-top:6px}
+.victory-series{display:grid;grid-template-columns:1fr minmax(0,1.5fr) 1fr;align-items:center;padding:7px 6px;gap:4px;border-radius:8px;border:1px solid #967548;background:linear-gradient(#22444a,#102a31);text-align:center;box-shadow:inset 0 1px #ffffff20,0 3px 5px #0007;margin:7px 0}
+.victory-series b,.victory-series small{display:block;overflow-wrap:anywhere}.victory-series b{color:#ffe2a0;font-size:14px}.victory-series small{color:#b7d3d3;font-size:11px}
+.series-medals{display:flex;align-items:center;justify-content:center;gap:4px}
+.series-medals i{display:grid;place-items:center;width:clamp(22px,7vw,30px);aspect-ratio:1;background:linear-gradient(#385058,#122830);border:1px solid #71858b;border-radius:50%;filter:grayscale(1) brightness(.55)}
+.series-medals i.earned{filter:none;background:linear-gradient(#b46d2f,#5a321b);border-color:#f7d177;box-shadow:0 0 8px #f2b95644}
+.series-medals.azure i.earned{background:linear-gradient(#3974a0,#183e65)}.series-medals.scarlet i.earned{background:linear-gradient(#a34f37,#63251e)}
+#sheet .series-medals svg{width:20px;height:20px;color:#ffde88}
+#sheet #victory-gg{width:100%;min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px}
+#sheet #victory-gg svg,#sheet #victory-chronicle svg{width:20px;height:20px;flex:none}
+#sheet #victory-reaction{font-size:12px;text-align:center;color:#ffd994}
+#sheet .victory-actions{padding:7px 9px max(7px,env(safe-area-inset-bottom));gap:6px}
+#sheet .victory-actions>div{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#sheet .victory-actions>div.room-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+#sheet .victory-actions button{font-size:14px;min-height:44px;padding:5px;gap:4px}
+#sheet .victory-actions .primary{min-height:50px;max-height:60px;font-size:19px;display:grid;grid-template-columns:25px 1fr 25px;background:linear-gradient(#2b9b62,#126b48 47%,#08462f);border:2px solid #ffdb8a;box-shadow:inset 0 1px #fff5ad99,0 3px #6f481f,0 6px 7px #0009}
+#sheet .victory-actions .primary span{text-align:center}
+#sheet .victory-actions .primary:disabled{opacity:.65;filter:saturate(.7)}
+#sheet .victory-actions>div button svg{width:17px!important;height:17px!important;flex:0 0 17px}
+#sheet .victory-view .move-row{width:100%;margin:6px 0;min-height:56px}
+#sheet .victory-view .move-row:disabled{opacity:1;color:#d9e3df}
+#sheet #victory-chronicle{display:flex;align-items:center;justify-content:center;gap:6px}
+@media(max-height:680px),(max-width:350px){
+ #sheet.victory-sheet[open]{width:98vw;height:98dvh}
+ #sheet .victory-hero{padding:6px 10px 11px}
+ #sheet .victory-kicker{font-size:24px!important}
+ #sheet .victory-medallion{width:100px;margin:17px auto 10px}
+ #sheet .victory-banner{width:34px;height:75px}
+ #sheet .victory-hero h2{font-size:29px}
+ #sheet .victory-salute{font-size:12px;margin-bottom:5px}
+ .victor-stat{grid-template-columns:30px 1fr;min-height:66px}
+ #sheet .victor-stat strong{font-size:32px!important}
+ .victory-ribbon{padding:3px 12px;margin-top:8px}
+ .victory-territories{margin-top:6px;gap:3px}
+ #sheet .victory-tabs{padding:4px 6px}
+ #sheet .victory-tabs button{font-size:12px;gap:3px}
+ #sheet .victory-tabs svg{width:17px;height:17px}
+ #sheet .victory-actions button{font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference){
+html:not(.reduced-motion) .victory-animate .victory-kicker{animation:royal-title .55s .15s ease-out both}
+html:not(.reduced-motion) .victory-animate .victory-banner{animation:banner-drop .75s cubic-bezier(.2,.8,.4,1.1) both}
+html:not(.reduced-motion) .victory-animate .medal-ring{animation:medal-glow 1.8s .4s ease-out both}
+html:not(.reduced-motion) .victory-animate .victory-territories{animation:royal-score .45s 1s ease-out both}
+html:not(.reduced-motion) .victory-animate .victory-series{animation:royal-score .45s 1.15s ease-out both}
+.victory-page.defeated .victory-confetti{opacity:.4}
+}
+@keyframes banner-drop{from{translate:0 -110%;opacity:0}to{translate:0 0;opacity:.85}}
+@keyframes medal-glow{0%{filter:brightness(.8)}35%{filter:brightness(1.65)}to{filter:brightness(1)}}
+#sheet .victory-tabs button[aria-selected=true]{outline:2px solid #ffdf85;outline-offset:-2px;color:#fff0ad!important}
+#sheet .victory-tabs button:focus-visible{outline:3px solid #b1f8e9;outline-offset:-3px}
+@media(max-height:650px) and (orientation:portrait){
+ #sheet.victory-sheet[open]{width:98vw!important;max-width:98vw!important}
+ #sheet.victory-sheet[open] .sheet-head{min-height:44px;padding:2px 10px}
+ #sheet.victory-sheet[open] .sheet-head h1{margin:2px 0;line-height:1}
+ #sheet .victory-hero{padding:4px 10px 8px}
+ #sheet .victory-medallion{width:82px;margin:11px auto 6px}
+ #sheet .victory-kicker{font-size:22px!important;margin:0 0 3px}
+ #sheet .victory-hero h2{font-size:27px;margin:2px auto}
+ #sheet .victory-salute{margin:1px 0 4px}
+ #sheet .victor-stat{min-height:62px;padding:4px}
+ #sheet .victor-stat strong{font-size:30px!important}
+ #sheet .victory-ribbon{margin-top:6px;padding:2px 10px}
+ #sheet .victory-banner{height:64px;opacity:.75}
+ #sheet #victory-panel-overview{display:flex;flex-direction:column}
+ #sheet #victory-panel-overview .victory-series{order:1;min-height:38px;margin:5px 0;padding:3px 5px}
+ #sheet #victory-panel-overview .victory-territories{order:2}
+ #sheet #victory-panel-overview .victory-achievements{order:3}
+ #sheet #victory-panel-overview #victory-gg,#sheet #victory-panel-overview #victory-reaction{order:4}
+ #sheet .victory-series b{font-size:12px}
+ #sheet .victory-series small{font-size:10px;line-height:1.1}
+ #sheet .victory-series .series-medals i{width:22px}
+ #sheet .victory-actions{padding:5px 7px max(5px,env(safe-area-inset-bottom))}
+}

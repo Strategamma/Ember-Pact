@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: ember-pact-rooms
+    runtime: node
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "24.14.0"
+      - key: HOST
+        value: 0.0.0.0
+      - key: ROOMS_ONLY
+        value: "true"
+      - key: ALLOWED_ORIGINS
+        value: https://decadenceinc.com,https://www.decadenceinc.com
+      - key: ROOM_DB
+        value: /tmp/ember-rooms.sqlite

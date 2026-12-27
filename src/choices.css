@@ -1,0 +1,74 @@
+/* Printed strength belongs to the pile label so the dice keep their full hit area. */
+#app.paired #dock .pool-tab span{
+  width:38px;height:41px;grid-template-rows:22px 15px;gap:0;
+  padding:1px 0;line-height:1
+}
+#app.paired #dock .pool-tab .pile-strength{
+  font:800 10px/1 system-ui;white-space:nowrap;color:#ffdb88;letter-spacing:-.25px;
+  font-variant-numeric:tabular-nums
+}
+#app.paired #dock .chosen .pile-strength{color:#104237}
+#app.paired #dock .pool.chosen .pool-tab .control-icon{right:-2px;top:-1px;width:15px;height:15px}
+#app.paired #dock .pool:has([data-count="6"]) .pool-tab span{width:31px}
+#app.paired #dock .pool:has([data-count="6"]) .pile-strength{font-size:9px}
+#app #dock .resolve-dice .die[data-blocked]{position:relative;filter:saturate(.5);border-style:dashed}
+#app #dock .resolve-dice .die[data-blocked]::after{
+  content:'×';position:absolute;top:-3px;right:-2px;border-radius:50%;width:18px;height:18px;
+  color:#fff1ce;background:#602a1c;border:1px solid #ffbe83;font:800 16px/16px system-ui
+}
+#app #dock .blocked-copy{display:block;color:#ffd59a;text-align:center;font:650 12px/1.35 system-ui;margin:4px 0}
+#app #control-panel #table-tools .board-strip #relics{position:relative}
+#app #control-panel #table-tools #relics[data-next]::after{
+  content:attr(data-next);position:absolute;top:0;right:0;color:#bcf9ff;
+  border:1px solid #407788;background:#082932;border-radius:6px;padding:1px 2px;
+  font:800 10px/1.1 system-ui
+}
+#app #dock .project-choices button.almost{
+  border:2px solid #8bffcf;background:linear-gradient(155deg,#276755,#123337);
+  box-shadow:inset 0 0 0 2px #102c2c,0 0 8px #62ffc94d
+}
+#app #dock .almost .power-card>small{
+  border-radius:5px;background:#a2ffcb;color:#07382b;padding:2px 5px;justify-self:start;text-shadow:none
+}
+#app #dock .project-position{float:right;color:#bbf7eb;font-variant-numeric:tabular-nums}
+#sheet .pile-guide section{
+  border:1px solid #49736e;border-radius:13px;padding:10px 12px;margin-bottom:12px;
+  background:linear-gradient(140deg,#174047,#0b272c)
+}
+#sheet .pile-guide h2{margin:0;color:#fff0cb;font:700 19px Georgia}
+#sheet .pile-guide h2 b{float:right;color:#ffda89;font:800 15px system-ui}
+#sheet .pile-guide p{font:550 13px/1.45 system-ui;margin:6px 0 12px;color:#cce3dd}
+#sheet .pile-guide button{
+  display:grid;grid-template-columns:24px minmax(0,1fr) 20px;align-items:center;gap:8px;
+  text-align:left;min-height:44px;width:100%;padding:3px 0;margin:0;
+  border:0;border-top:1px solid #a0d6cf33;border-radius:0;box-shadow:none;background:none;
+  clip-path:none;color:#fff0cc;font:700 14px system-ui
+}
+#sheet .pile-guide button svg:first-child{color:var(--accent)}
+#sheet .pile-guide button svg:last-child{width:16px;color:#9ccac4}
+#sheet .pile-guide button:is(:hover,:focus-visible,:active){background:#87ffe21a}
+#sheet .effect-diagram{display:flex;align-items:center;justify-content:center;gap:10px;margin:18px auto}
+#sheet .effect-diagram svg{width:54px;height:54px;padding:12px;color:#ffdb86;background:linear-gradient(#6c5125,#302720);
+  border:2px solid #ecc677;border-radius:16px;box-shadow:inset 0 2px #fff3,0 4px #442b16,0 7px 12px #00191580}
+#sheet .effect-diagram svg:nth-child(2){width:24px;padding:0;border:none;background:none;color:#a0e7d9;box-shadow:none}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.reduced-motion) #sheet .effect-diagram svg:last-child{animation:decree-result .42s ease-out both}
+ html:not(.reduced-motion) #app #dock .almost .power-card>small{animation:decree-result .28s ease-out both}
+}
+@keyframes decree-result{0%{opacity:.4;transform:translateX(-7px) scale(.87)}70%{transform:scale(1.06)}100%{opacity:1;transform:none}}
+#app #dock .commit-row:has(#cancel-preview:disabled):has(#skip:disabled) {display:none}
+#app #dock .project-choices {position:relative}
+#sheet .pile-guide .territory-name {color:color-mix(in srgb,var(--tint) 75%,white)}
+#app.paired #dock .pool.chosen .die.scout-piece{
+  outline:2px solid #ffe3a0;outline-offset:1px;border-radius:11px;
+  filter:drop-shadow(0 0 5px #ffbe55a0)
+}
+#sheet .pile-guide .scout-note{
+  border-inline-start:3px solid #e1b66f;background:#081c23aa;color:#f2e7cb;
+  padding:8px 10px;border-radius:2px 9px 9px 2px
+}
+#sheet .scout-note b{display:block;color:var(--clan,#ffdb90);overflow-wrap:anywhere;margin-bottom:3px}
+#sheet .move-row .swing-line{display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:#c0d5d5;font:600 12px system-ui;margin-top:5px}
+#sheet .swing-line i{font-style:normal;font-weight:800;color:var(--clan);background:#04181b;border-radius:5px;padding:3px 6px}
+#sheet .highlights h2{font:700 21px Georgia;color:#ffe1a3;margin:16px 0 6px}
+#sheet .highlights p{font:550 13px/1.4 system-ui;color:#bbd9d9}

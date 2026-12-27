@@ -1,0 +1,158 @@
+/* The action rail belongs to the tray. A decree stays beside its commit
+   button even when an uneven split grows to a second line. */
+#app.paired #control-panel #dock #action-area .commit-split:has(#decree-info){
+  width:100%;grid-template-columns:44px minmax(0,1fr) 43%;gap:5px;margin:5px auto 0;
+}
+#app.paired #control-panel #dock #action-area:has(.commit-split) #next-picker{display:none}
+#app.paired #control-panel #dock #action-area #decree-info .decree-strip{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  min-height:44px;width:100%;padding:1px 2px;margin:0;color:#ffdfa1;
+  background:linear-gradient(#374162,#191b34 55%,#292337);border:1px solid #b58c52;
+  box-shadow:inset 0 1px #fff5be60,inset 0 -3px #09091a99,0 2px 3px #0009;
+}
+#app.paired #dock .commit-split .decree-strip :is(i,strong){display:none}
+#app.paired #dock .commit-split .decree-strip b{font:bold 14px/1.1 Georgia,serif}
+#app.paired #dock .commit-split .decree-strip span{font:600 11px/1.1 system-ui;color:#e6dced;white-space:normal}
+#app.paired #control-panel #dock .commit-split .primary{font-size:clamp(14px,4vw,18px);gap:3px;letter-spacing:0}
+#app.paired #control-panel #dock .phase>div{min-width:0;max-width:100%}
+#app.paired #control-panel #dock #phase-label{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#app #playfield{box-shadow:inset 0 0 18px #00182280}
+#app #control-panel #dock .phase{
+  background:radial-gradient(ellipse at top,#29626780,transparent 74%),linear-gradient(#142e35,#081e26);
+  box-shadow:inset 0 1px #ffdf9266,inset 0 -2px #040d13,0 2px 5px #0007;
+}
+#app.paired #control-panel #dock .pools .pool{
+  --inlay:#6dcbbb;--well:#104b49;border:1px solid color-mix(in srgb,var(--inlay) 60%,#171618);
+  background:linear-gradient(90deg,#010e18aa 44px,transparent 45px),radial-gradient(ellipse at 40% 110%,var(--well),#071c21);
+  box-shadow:inset 0 4px 8px #000b,inset 0 -1px 2px #abf4ec44,0 1px #d2bc8844;
+  border-radius:10px;padding:2px 3px 3px 0;
+}
+#app.paired #control-panel #dock .pools .pool:nth-child(2){--inlay:#98b6ff;--well:#233f67}
+#app.paired #control-panel #dock .pools .pool .pool-tab{
+  color:var(--inlay);text-shadow:0 2px 2px #000;font-family:Georgia,serif;
+  border-radius:8px 2px 2px 8px;border-right:1px solid var(--inlay);
+  background:linear-gradient(#ffffff21,transparent 45%,#0004),var(--well);
+  box-shadow:inset 1px 1px #fff4,inset 0 -3px #02091088,2px 2px 5px #0008;
+}
+#app.paired #control-panel #dock .pools .pool:is(.chosen,.drop-here){
+  outline:2px solid #ffdf82;outline-offset:-2px;box-shadow:inset 0 0 16px #ffbe4444,0 0 6px #ffbe4433;
+}
+#app.paired #control-panel #dock .pools .pool .dice{padding-left:4px}
+#app #control-panel #table-tools:not(:has([open])){gap:4px;align-items:center;justify-content:space-between}
+#app #control-panel #table-tools:not(:has([open])) .board-strip{flex:3;gap:4px}
+#app #control-panel #table-tools:not(:has([open])) :is(.camera-controls,#quick-fit){flex:1;min-width:0;width:auto}
+#app #control-panel #table-tools:not(:has([open])) :is(.board-strip button,summary,#quick-fit){
+  width:100%;margin:0;min-height:44px;border:1px solid #907954;border-radius:7px;
+  box-shadow:inset 0 1px #e6e3bf55,inset 0 -3px #0007,0 2px 3px #000a;
+  background:linear-gradient(#26404a,#102a34 55%,#122128);color:#ffedcc;
+}
+#app #control-panel #table-tools:not(:has([open])) :is(button,summary):is(:hover,:focus-visible){
+  filter:brightness(1.23);border-color:#ffd382;background:linear-gradient(#3b6466,#12464a)
+}
+#app #control-panel #table-tools:not(:has([open])) :is(button,summary):active{box-shadow:inset 0 3px 6px #000c;transform:translateY(2px)}
+#app #dock #tray-toggle span{display:none}
+@media (orientation:portrait) and (max-width:940px){
+  #app[data-mode=duel][data-phase=reveal] #control-panel #dock .phase>div{display:flex;flex-direction:column-reverse;min-width:0}
+  #app[data-mode=duel][data-phase=reveal] #control-panel #dock .phase :is(#instruction,#phase-label){overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  #app[data-mode=duel][data-phase=reveal] #control-panel #dock #turn-context:empty{display:none}
+  #app.map-view #hud-top .region-panel{display:none}
+  #app.map-view #control-panel:not(:has(.camera-controls[open],#map-actions:not([hidden]))){
+    display:grid;grid-template-columns:40% 1fr;gap:4px;align-items:center;
+  }
+  #app.map-view #control-panel:not(:has(.camera-controls[open],#map-actions:not([hidden]))) :is(#phase-info,.phase>div,.board-strip){display:none}
+  #app.map-view #control-panel:not(:has(.camera-controls[open],#map-actions:not([hidden]))) #dock .phase:has(#tray-toggle[aria-expanded=false]){display:flex;justify-content:center;padding:0}
+  #app.map-view #control-panel:not(:has(.camera-controls[open],#map-actions:not([hidden]))) #dock .phase #tray-toggle{--surface:transparent;--fitting:var(--model-jade) 46 56 50 fill / 10px 12px 12px stretch;display:flex;align-items:center;justify-content:center;gap:5px;width:100%;border-radius:8px;font:700 15px system-ui}
+  #app.map-view #control-panel:not(:has(.camera-controls[open],#map-actions:not([hidden]))) #dock #tray-toggle span{display:inline}
+  #app.map-view #control-panel #table-tools{margin:0;padding:0}
+}
+
+/* Use rectangular cast fittings for the wide keys, including keyboard focus. */
+.table-ready #app.paired #control-panel #dock .commit-split #decree-info .decree-strip{
+  --surface:transparent;--fitting:var(--model-slate) 36 36 40 fill / 7px 7px 8px stretch;
+  border-radius:5px;padding-bottom:3px;
+}
+.table-ready #app.paired #control-panel #dock .pool-tab span{color:var(--inlay)}
+.table-ready #app.paired #control-panel #dock .pool.chosen .pool-tab{--cap:var(--model-jade)}
+#app #control-panel #dock .commit-split button:is(:focus-visible,:enabled:hover){filter:brightness(1.18)}
+#app #control-panel #dock .commit-split button:enabled:active{transform:translateY(2px)}
+@media(max-width:365px){
+  #app.paired #control-panel #dock .commit-split .decree-strip b{font-size:12px}
+  #app.paired #control-panel #dock .commit-split .decree-strip span{font-size:10px}
+}
+#app[data-mode=duel][data-phase=resolve][data-effect=""] #control-panel #dock .resolve-dice{
+  margin-block:4px;padding-block:4px;
+  background:radial-gradient(ellipse at bottom,#104342,#051a20);
+  box-shadow:inset 0 4px 7px #0009,0 1px #608d88;
+}
+@media (min-width:940px) and (min-height:630px){
+  #app.paired #control-panel #dock .pools{margin-block:10px;gap:10px}
+  #app.paired #control-panel #dock .pools .pool{padding-block:7px 9px}
+  #app.paired #control-panel #dock .pools .dice[data-count]:not([data-count="5"],[data-count="6"],[data-count="7"]){--unit:52px}
+  #app #control-panel #table-tools:not(:has([open])){margin-top:12px;padding-top:9px}
+}
+
+/* The drawer owns the same live references previously mounted under the tray. */
+#sheet>.board-strip{display:none}
+#sheet[open]:has(.journey){
+  margin:auto 0 auto auto;width:min(385px,96vw);max-width:96vw;
+  max-height:100dvh;height:fit-content;border-radius:20px 0 0 20px;
+  padding:max(14px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) 12px;
+  overflow:auto;overscroll-behavior:contain;
+}
+#sheet:has(.journey)>.board-strip{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;
+  margin:12px 0;
+}
+#sheet>.board-strip button{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  min-width:0;min-height:96px;padding:7px 2px 10px;color:#ffe3a2;
+  font:700 clamp(14px,4.4vw,17px)/1.1 Georgia,serif;
+  --cap:var(--model-slate);--depth:0 4px 5px #0008;
+}
+#sheet>.board-strip .art,#app #hud-top #camera-key .art{
+  display:block;height:38px;background-image:var(--pact-art);background-repeat:no-repeat;
+  mask-image:radial-gradient(ellipse,#000 56%,transparent 80%);pointer-events:none;
+}
+#sheet>.board-strip small{font:650 clamp(10px,2.8vw,12px)/1.2 system-ui;color:#cfebe3}
+#sheet>.board-strip button:is(:hover,:focus-visible){filter:brightness(1.25)}
+#sheet>.board-strip button:active{transform:translateY(2px)}
+@media(prefers-reduced-motion:no-preference){
+  html:not(.reduced-motion) #sheet[open]:has(.journey){animation:open-pact-menu .18s ease-out}
+}
+@keyframes open-pact-menu{from{transform:translateX(8px);opacity:.8}}
+
+/* Keep the camera button available through previews and short landscape turns. */
+#app #hud-top .hud:has(#camera-key){grid-template-columns:minmax(0,1fr) 13% minmax(0,1fr) 44px 44px}
+#app #hud-top .hud #menu{grid-area:1/5}
+#app #hud-top #camera-key{grid-area:1/4;display:grid;place-items:center;padding:0;width:44px;height:44px}
+#app #hud-top #camera-key .art{height:24px}
+#app #hud-top #camera-key[aria-expanded=true]{filter:brightness(1.4)}
+#app:not(.map-view) #control-panel #table-tools:not(:has([open])),
+#app.map-view #control-panel:has(#map-actions:not([hidden])) #table-tools:not(:has([open])){display:none}
+@media(max-width:380px),(orientation:landscape) and (max-width:860px){
+  #app #hud-top .hud #players .player .art{display:none}
+  #app #hud-top .hud #players .player{gap:2px;justify-content:space-evenly}
+}
+
+/* Placement has one tool row. A complete preview replaces it with the cost
+   and explicit confirmation, leaving the board clear. */
+#app #control-panel #dock .hex-tools{
+  display:flex;align-items:center;gap:5px;padding:3px 0 5px;
+}
+#app #control-panel #dock #action-area .hex-tools button{
+  min-height:44px;margin:0;flex:1;padding:3px;font-size:clamp(13px,3.7vw,16px);line-height:1.05
+}
+#app #control-panel #dock #action-area .hex-tools #effect-details{flex:0 0 44px;font-size:21px}
+#app #control-panel #dock #action-area .hex-tools #targets{color:#a4ffea}
+#app #control-panel #dock:has(.hex-tools) :is(.dock-title,.resolve-dice,.effect-label,#turn-context,.card-hint,#flow-markers),
+#app #control-panel:has(#map-actions:not([hidden])) #dock .hex-tools{display:none}
+#app #control-panel #dock:has(.hex-tools) #phase-label{
+  text-transform:none;letter-spacing:0;font-size:12px;line-height:1.2;
+}
+#app #control-panel #dock:has(.hex-tools) #instruction{font-size:clamp(16px,4.6vw,20px)}
+#app #control-panel:has(#map-actions:not([hidden])) #table-tools:not(:has([open])){display:none}
+#app #control-panel #dock .hex-tools #decree-info{flex:0 0 48px}
+#app #control-panel #dock .hex-tools #decree-info .decree-strip{
+  width:100%;display:grid;place-items:center;padding:0;margin:0;
+}
+#app #control-panel #dock .hex-tools #decree-info i{font-size:14px;white-space:nowrap}

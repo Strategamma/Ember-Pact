@@ -1,0 +1,24 @@
+#app #control-panel #map-actions:not([hidden]){
+  /* A backdrop filter would trap the fixed buttons inside the scrolling tray. */
+  -webkit-backdrop-filter:none;backdrop-filter:none;grid-template-columns:1fr;gap:2px;margin:2px 0;padding:6px 10px;text-align:center
+}
+#app #control-panel #map-actions small{font:700 13px/1.25 var(--story);letter-spacing:0;text-shadow:none}
+#app #control-panel #map-actions>b{font-size:16px}
+#app #control-panel #map-actions>.hex-prompt,.hex-prompt{
+  position:fixed;display:flex;gap:4px;align-items:center;z-index:12;
+  margin:0;padding:4px;border-radius:16px;border:2px solid #f4c576;
+  background:linear-gradient(#234f51,#061c27);box-shadow:0 4px 10px #01151eca,inset 0 1px #fff5;
+  pointer-events:auto;isolation:isolate
+}
+.hex-prompt::after{
+  content:"";position:absolute;left:var(--tip);margin-left:-8px;bottom:-9px;
+  border:8px solid transparent;border-bottom:0;border-top:8px solid #f4c576;pointer-events:none
+}
+.hex-prompt[data-side=below]::after{bottom:auto;top:-9px;transform:rotate(180deg)}
+#app #control-panel #map-actions .hex-prompt button{height:44px;min-width:44px;margin:0}
+#app #control-panel #map-actions .hex-prompt #map-confirm{min-width:94px;padding-inline:10px;font:16px/1 var(--action);max-width:148px}
+#app #hud-top #players .live-total::after{font:700 10px/1.1 var(--story);letter-spacing:0}
+#app #hud-top #regions .region-face :is(.region-reward,.region-strength) span,
+#app #hud-top #players em.live-total{font-family:var(--story)!important;font-style:normal;font-weight:700;text-shadow:0 1px 1px #000;letter-spacing:0}
+#app #hud-top #regions .region-face .region-reward{font-size:12px}
+#app #hud-top #regions .region-face .region-strength{font-size:14px}

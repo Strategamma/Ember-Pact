@@ -1,0 +1,348 @@
+{
+  "title": "Ember Pact modular HUD",
+  "version": 1,
+  "direction": "Existing moss-green stone, brass edges, cut corners; quiet surfaces behind live labels.",
+  "technical": {
+    "platform": "Phone-first HTML HUD over Three.js",
+    "frames": "64x64 SVG masters,16px corner slices; CSS border-image overlay",
+    "icons": "36x40 SVG; display18\u201328px within44px native controls",
+    "text": "Always live HTML, never baked into art",
+    "palette": {
+      "surface": "#20392e",
+      "edge": "#d1b178",
+      "text": "#f1e5ca",
+      "focus": "#b8fff0"
+    },
+    "budget": "No raster textures, fonts or dependencies added"
+  },
+  "assets": [
+    {
+      "id": "player-frame",
+      "file": "player-frame.svg",
+      "purpose": "Clan score plaque",
+      "format": "SVG",
+      "size": [
+        64,
+        64
+      ],
+      "slice": 16,
+      "alpha": true,
+      "states": "default; active/selected/disabled/pressed remain native CSS",
+      "source": "Original project-authored SVG",
+      "rights": "Original project artwork; no third-party source",
+      "approval": "review pending"
+    },
+    {
+      "id": "region-frame",
+      "file": "region-frame.svg",
+      "purpose": "Territory badge",
+      "format": "SVG",
+      "size": [
+        64,
+        64
+      ],
+      "slice": 16,
+      "alpha": true,
+      "states": "default; active/selected/disabled/pressed remain native CSS",
+      "source": "Original project-authored SVG",
+      "rights": "Original project artwork; no third-party source",
+      "approval": "review pending"
+    },
+    {
+      "id": "turn-frame",
+      "file": "turn-frame.svg",
+      "purpose": "Turn banner",
+      "format": "SVG",
+      "size": [
+        64,
+        64
+      ],
+      "slice": 16,
+      "alpha": true,
+      "states": "default; active/selected/disabled/pressed remain native CSS",
+      "source": "Original project-authored SVG",
+      "rights": "Original project artwork; no third-party source",
+      "approval": "review pending"
+    },
+    {
+      "id": "hint-frame",
+      "file": "hint-frame.svg",
+      "purpose": "Learning hint",
+      "format": "SVG",
+      "size": [
+        64,
+        64
+      ],
+      "slice": 16,
+      "alpha": true,
+      "states": "default; active/selected/disabled/pressed remain native CSS",
+      "source": "Original project-authored SVG",
+      "rights": "Original project artwork; no third-party source",
+      "approval": "review pending"
+    },
+    {
+      "id": "tray-frame",
+      "file": "tray-frame.svg",
+      "purpose": "Dice tray",
+      "format": "SVG",
+      "size": [
+        64,
+        64
+      ],
+      "slice": 16,
+      "alpha": true,
+      "states": "default; active/selected/disabled/pressed remain native CSS",
+      "source": "Original project-authored SVG",
+      "rights": "Original project artwork; no third-party source",
+      "approval": "review pending"
+    },
+    {
+      "id": "tool-frame",
+      "file": "tool-frame.svg",
+      "purpose": "Reference and map tool",
+      "format": "SVG",
+      "size": [
+        64,
+        64
+      ],
+      "slice": 16,
+      "alpha": true,
+      "states": "default; active/selected/disabled/pressed remain native CSS",
+      "source": "Original project-authored SVG",
+      "rights": "Original project artwork; no third-party source",
+      "approval": "review pending"
+    },
+    {
+      "id": "action-frame",
+      "file": "action-frame.svg",
+      "purpose": "Primary action",
+      "format": "SVG",
+      "size": [
+        64,
+        64
+      ],
+      "slice": 16,
+      "alpha": true,
+      "states": "default; active/selected/disabled/pressed remain native CSS",
+      "source": "Original project-authored SVG",
+      "rights": "Original project artwork; no third-party source",
+      "approval": "review pending"
+    },
+    {
+      "id": "preview-frame",
+      "file": "preview-frame.svg",
+      "purpose": "Placement confirmation",
+      "format": "SVG",
+      "size": [
+        64,
+        64
+      ],
+      "slice": 16,
+      "alpha": true,
+      "states": "default; active/selected/disabled/pressed remain native CSS",
+      "source": "Original project-authored SVG",
+      "rights": "Original project artwork; no third-party source",
+      "approval": "review pending"
+    },
+    {
+      "id": "card-frame",
+      "file": "card-frame.svg",
+      "purpose": "Decree or project card",
+      "format": "SVG",
+      "size": [
+        64,
+        64
+      ],
+      "slice": 16,
+      "alpha": true,
+      "states": "default; active/selected/disabled/pressed remain native CSS",
+      "source": "Original project-authored SVG",
+      "rights": "Original project artwork; no third-party source",
+      "approval": "review pending"
+    },
+    {
+      "id": "die-frame",
+      "file": "die-frame.svg",
+      "purpose": "Die bevel overlay",
+      "format": "SVG",
+      "size": [
+        64,
+        64
+      ],
+      "slice": 16,
+      "alpha": true,
+      "states": "default; active/selected/disabled/pressed remain native CSS",
+      "source": "Original project-authored SVG",
+      "rights": "Original project artwork; no third-party source",
+      "approval": "review pending"
+    },
+    {
+      "id": "dragon-crest",
+      "file": "dragon-crest.svg",
+      "purpose": "dragon crest",
+      "format": "SVG",
+      "size": [
+        36,
+        40
+      ],
+      "alpha": true,
+      "source": "Original project-authored SVG",
+      "rights": "Original project artwork; no third-party source",
+      "approval": "review pending"
+    },
+    {
+      "id": "relic",
+      "file": "relic.svg",
+      "purpose": "relic",
+      "format": "SVG",
+      "size": [
+        36,
+        40
+      ],
+      "alpha": true,
+      "source": "Original project-authored SVG",
+      "rights": "Original project artwork; no third-party source",
+      "approval": "review pending"
+    },
+    {
+      "id": "treasure",
+      "file": "treasure.svg",
+      "purpose": "treasure",
+      "format": "SVG",
+      "size": [
+        36,
+        40
+      ],
+      "alpha": true,
+      "source": "Original project-authored SVG",
+      "rights": "Original project artwork; no third-party source",
+      "approval": "review pending"
+    },
+    {
+      "id": "banner",
+      "file": "banner.svg",
+      "purpose": "banner",
+      "format": "SVG",
+      "size": [
+        36,
+        40
+      ],
+      "alpha": true,
+      "source": "Original project-authored SVG",
+      "rights": "Original project artwork; no third-party source",
+      "approval": "review pending"
+    },
+    {
+      "id": "new-start",
+      "file": "new-start.svg",
+      "purpose": "new start",
+      "format": "SVG",
+      "size": [
+        36,
+        40
+      ],
+      "alpha": true,
+      "source": "Original project-authored SVG",
+      "rights": "Original project artwork; no third-party source",
+      "approval": "review pending"
+    },
+    {
+      "id": "map-focus",
+      "file": "map-focus.svg",
+      "purpose": "map focus",
+      "format": "SVG",
+      "size": [
+        36,
+        40
+      ],
+      "alpha": true,
+      "source": "Original project-authored SVG",
+      "rights": "Original project artwork; no third-party source",
+      "approval": "review pending"
+    },
+    {
+      "id": "menu",
+      "file": "menu.svg",
+      "purpose": "menu",
+      "format": "SVG",
+      "size": [
+        36,
+        40
+      ],
+      "alpha": true,
+      "source": "Original project-authored SVG",
+      "rights": "Original project artwork; no third-party source",
+      "approval": "review pending"
+    },
+    {
+      "id": "help",
+      "file": "help.svg",
+      "purpose": "help",
+      "format": "SVG",
+      "size": [
+        36,
+        40
+      ],
+      "alpha": true,
+      "source": "Original project-authored SVG",
+      "rights": "Original project artwork; no third-party source",
+      "approval": "review pending"
+    },
+    {
+      "id": "confirm",
+      "file": "confirm.svg",
+      "purpose": "confirm",
+      "format": "SVG",
+      "size": [
+        36,
+        40
+      ],
+      "alpha": true,
+      "source": "Original project-authored SVG",
+      "rights": "Original project artwork; no third-party source",
+      "approval": "review pending"
+    },
+    {
+      "id": "cancel",
+      "file": "cancel.svg",
+      "purpose": "cancel",
+      "format": "SVG",
+      "size": [
+        36,
+        40
+      ],
+      "alpha": true,
+      "source": "Original project-authored SVG",
+      "rights": "Original project artwork; no third-party source",
+      "approval": "review pending"
+    },
+    {
+      "id": "clan-red",
+      "file": "clan-red.svg",
+      "purpose": "red clan crest",
+      "format": "SVG",
+      "size": [
+        32,
+        36
+      ],
+      "alpha": true,
+      "source": "Extracted existing original Ember Pact inline crest",
+      "rights": "Original project artwork",
+      "approval": "existing visual; extraction only"
+    },
+    {
+      "id": "clan-blue",
+      "file": "clan-blue.svg",
+      "purpose": "blue clan crest",
+      "format": "SVG",
+      "size": [
+        32,
+        36
+      ],
+      "alpha": true,
+      "source": "Extracted existing original Ember Pact inline crest",
+      "rights": "Original project artwork",
+      "approval": "existing visual; extraction only"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+node_modules/
+dist/
+output/
+
+ember-rooms.sqlite*
+
+.env
+.env.local
+.env.*.local
+ember-lan.sqlite*
+
+.release-staging/
+.DS_Store

@@ -1,0 +1,22 @@
+import {assignDefault} from './fixtures.js';
+import {chromium} from 'playwright';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import * as R from '../src/rules.js';
+import {encodeSession} from '../src/session.js';
+const browser=await chromium.launch({headless:true,args:['--use-gl=angle','--use-angle=swiftshader']});
+const results={};
+try{
+ const broken=await browser.newPage();await broken.addInitScript(()=>localStorage.setItem('ember-duel-v1','{'));await broken.goto('http://127.0.0.1:5173');await broken.waitForFunction(()=>!document.querySelector('#home-play').disabled);assert.match(await broken.locator('#home-note').innerText(),/could not be read/);assert.equal(await broken.evaluate(()=>localStorage.getItem('ember-duel-v1')),'{');
+ await broken.locator('#home-play').click();await broken.locator('#lesson-skip').click();await broken.locator('#play-practice').click();assert.equal(await broken.evaluate(()=>localStorage.getItem('ember-duel-v1')),'{');results.corruptRetained=true;await broken.close();
+ const denied=await browser.newPage();await denied.addInitScript(()=>{const original=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k==='ember-duel-v1')throw new DOMException('Full','QuotaExceededError');return original.call(this,k,v);};});await denied.goto('http://127.0.0.1:5173/#play');await denied.waitForFunction(()=>!document.querySelector('#play-practice').disabled);await denied.locator('#play-local').click();await denied.locator('#start-duel').click();assert.match(await denied.locator('#phase-label').innerText(),/NOT SAVED/);assert.equal(await denied.evaluate(()=>JSON.parse(window.render_game_to_text()).phase),'reveal');await denied.locator('#roll').click();assert.equal(await denied.evaluate(()=>JSON.parse(window.render_game_to_text()).phase),'split');results.deniedContinuesInTab=true;await denied.close();
+ const s=R.createDuel(()=>.2);R.roll(s,()=>0);(assignDefault(s),R.lockSplit(s));R.choosePool(s,0);R.acceptHandoff(s);R.selectElement(s,'d0');const raw=encodeSession(s,['Ash','Frost'],{preview:'0:1',useStart:true,shapeDraft:['0:2']});const page=await browser.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.addInitScript(value=>localStorage.setItem('ember-duel-v1',value),raw);await page.goto('http://127.0.0.1:5173/#practice');await page.waitForFunction(()=>window.render_game_to_text&&JSON.parse(window.render_game_to_text()).world?.loadedMeshes);const restored=await page.evaluate(()=>JSON.parse(window.render_game_to_text()));assert.deepEqual(restored.shapeDraft,[]);assert.equal(restored.preview,'0:1');assert.equal(restored.useStart,true);assert.deepEqual(errors,[]);results.invalidDraftSanitized=true;await page.close();
+ // A completed legal-command fixture checks winner orientation, separately from
+ // the two full browser duel playthroughs.
+ const end=R.createDuel(()=>.2);let guard=0;while(end.phase!=='complete'&&guard++<1500){
+  if(end.phase==='reveal')R.roll(end,()=>0);else if(end.phase==='split')(assignDefault(end),R.lockSplit(end));else if(end.phase==='choose')R.choosePool(end,0);else if(end.phase==='handoff')R.acceptHandoff(end);else if(end.phase==='roundEnd')R.nextRound(end);else if(R.currentEffect(end)?.type==='blockRelic')R.blockRelic(end,R.legalRelics(end)[0]);else if(end.active)R.skipElement(end);else if(R.remaining(end).length)R.selectElement(end,R.remaining(end)[0]);else R.finishPool(end);
+ }
+ assert.equal(end.phase,'complete');const winner=R.finalScore(end).winner;assert.notEqual(winner,end.actor);
+ const resultPage=await browser.newPage({viewport:{width:390,height:844}});await resultPage.addInitScript(value=>localStorage.setItem('ember-duel-v1',value),encodeSession(end,['Ash','Frost'],{}));await resultPage.goto('http://127.0.0.1:5173/#practice');await resultPage.waitForFunction(()=>window.render_game_to_text&&JSON.parse(window.render_game_to_text()).world?.loadedMeshes);assert(await resultPage.locator(`[data-score="${winner}"]`).evaluate(x=>x.classList.contains('active')));assert.match(await resultPage.locator('#phase-label').innerText(),/FINAL SCORE/);await resultPage.screenshot({path:'output/duel/390-final-highlight.png'});results.winnerHighlight=true;await resultPage.close();
+ await fs.mkdir('output/duel',{recursive:true});await fs.writeFile('output/duel/storage-results.json',JSON.stringify(results,null,2));console.log(results);
+}finally{await browser.close();}

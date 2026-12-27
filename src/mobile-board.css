@@ -1,0 +1,62 @@
+#app #region-key{display:none}
+@media(max-width:700px) and (orientation:portrait){
+  #app #hud-top{padding:3px 5px 4px;background:linear-gradient(#122e39,#061d27);border-bottom:1px solid #bc9058;max-height:none}
+  #app #hud-top .move-ribbon{display:flex;align-items:center;gap:4px}
+  #app #hud-top .move-ribbon #live-move:not([hidden]){
+    margin:0;min-width:0;flex:1;padding:0 7px;gap:4px;font-size:12px;min-height:44px
+  }
+  #app #hud-top #live-move .control-icon{display:none}
+  #app #hud-top:has(#live-move:not([hidden])) #region-key{
+    display:flex;align-items:center;justify-content:center;gap:4px;
+    font:14px/1 var(--action);padding:0 8px;min-height:44px;color:#ffda95
+  }
+  #region-key svg{width:15px;height:15px}
+  #region-key svg:last-child{width:12px}
+  #region-key[aria-expanded=true] svg:last-child{transform:rotate(180deg)}
+  #app #hud-top:has(#live-move:not([hidden])):has(#region-key[aria-expanded=false]) .region-panel{display:none}
+  #app #hud-top .hud #players .player{gap:3px;min-width:0;justify-content:space-around}
+  #app #hud-top .hud #players .player .art{display:block;height:clamp(23px,8.7vw,38px)}
+  #app #hud-top .hud #players .player b{font-size:clamp(12px,3.6vw,16px)}
+  #app #hud-top .hud #players .player .live-total{font:400 clamp(20px,5.8vw,25px)/1 var(--action)!important}
+  #app #hud-top .hud #players .player .live-total:after{display:none}
+  #app #control-panel{border-top:1px solid #bc9058;background:linear-gradient(#12343b,#061a23)}
+  #app #control-panel #dock #turn-context:empty{display:none}
+  #app #control-panel #dock #action-area:has(.resolve-dice:only-child){padding-block:0}
+  #app #control-panel #dock #action-area .resolve-dice{gap:10px}
+}
+@media(max-width:359px) and (orientation:portrait){
+  #app #hud-top .hud #players .player .art{display:none}
+}
+/* Expand below the trigger so a second tap closes the same control. */
+@media(max-width:700px) and (orientation:portrait){
+  #app #hud-top:has(#live-move:not([hidden])){display:flex;flex-direction:column}
+  #app #hud-top .region-panel{order:1;margin-top:3px}
+  #app #hud-top .move-ribbon{width:100%;min-width:0}
+}
+
+/* Form feedback belongs beside the controls, even with the keyboard open. */
+#sheet #field-error:empty,#sheet #room-error:empty{display:none}
+#sheet :is(#field-error,#room-error){font:700 14px/1.35 var(--story);color:#ffcd93;margin:6px 0}
+#sheet #sheet-body input:not([type=checkbox]){min-height:48px;font-size:16px}
+#sheet #sheet-body input[aria-invalid=true]{outline:2px solid #ff9b76;outline-offset:1px}
+#sheet #sheet-body #room-code{font-size:22px}
+#sheet #sheet-body .reward-choices button{
+  display:flex;align-items:center;justify-content:flex-start;gap:4px;min-height:46px;padding:6px 12px
+}
+#sheet .reward-choices button small{margin-left:auto;color:#ffdf96;font-size:14px}
+#sheet .reward-choices button[aria-pressed=true] small{color:#b7ffdb}
+#sheet #pair-count{font:700 14px/1.3 var(--story);min-height:2.6em}
+#app #control-panel #dock #action-area.two-rewards{
+  display:grid;grid-template-columns:1fr 1fr;gap:4px
+}
+#app #action-area.two-rewards #region-pair{grid-column:1/-1}
+#app #control-panel #dock #action-area.two-rewards button{margin:0;min-height:44px}
+#app #dock .choice-hint{font-size:13px}
+#app #hud-top .move-ribbon #live-move b{margin-right:3px}
+#app #control-panel #map-actions .hex-prompt button[hidden]{display:none}
+#app #control-panel #map-actions .off-map::after{display:none}
+#app #control-panel #map-actions #map-refocus{font-size:14px;padding-inline:12px}
+#sheet #sheet-body .comparison-project{display:grid;gap:7px;margin:10px 0;padding:12px;border:1px solid #a8844e;border-radius:12px;background:#0c262e}
+#sheet #sheet-body .comparison-project p{margin:0;color:#ebf4ed;font-size:14px}
+#sheet .comparison-project button{min-height:46px;display:flex;align-items:center;justify-content:center;gap:8px}
+#sheet .comparison-project svg{width:20px;height:20px}

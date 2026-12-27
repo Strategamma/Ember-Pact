@@ -1,0 +1,32 @@
+{
+  "name": "ember-pact",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server/start.mjs",
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build && node scripts/cache-shell.mjs && node scripts/verify-release.mjs",
+    "release:online": "npm run build && node scripts/verify-release.mjs --online",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --test tests/*.test.js",
+    "test:browser": "node tests/browser.mjs",
+    "test:home": "node tests/home-browser.mjs",
+    "test:hud": "node tests/hud-browser.mjs",
+    "test:duel": "node tests/duel-browser.mjs",
+    "test:storage": "node tests/storage-browser.mjs",
+    "test:interactions": "node tests/interactions-browser.mjs",
+    "standalone": "node scripts/standalone.mjs",
+    "board-study": "node scripts/export-hexes.mjs && node scripts/standalone.mjs --board-study",
+    "lan": "npm run build && HOST=0.0.0.0 node server/start.mjs"
+  },
+  "dependencies": {
+    "qrcode-generator": "2.0.4",
+    "three": "^0.183.0",
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "playwright": "1.58.2",
+    "vite": "^7.3.1"
+  }
+}

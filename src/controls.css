@@ -1,0 +1,142 @@
+/* Touch surfaces. Keep the same hit boxes through press and selection. */
+#app .control-icon{display:inline-block;width:22px;height:22px;flex:none;vertical-align:middle;pointer-events:none}
+#app :is(button,summary,.phase,.start-toggle){-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#app #control-panel{
+  --line:#75e5d045;--muted:#badbd6;
+  background:radial-gradient(ellipse at 50% -10%,#0d4647,transparent 78%),linear-gradient(#052c30,#03191f);
+  box-shadow:inset 0 1px #9ce2d966;
+}
+#app #control-panel #dock .phase{touch-action:pan-x;cursor:ns-resize;padding:2px 0;min-height:48px}
+#app #dock .phase:after{
+  content:"";position:absolute;top:1px;left:calc(50% - 18px);width:36px;height:3px;
+  border-radius:8px;box-shadow:0 1px #001e25;background:#95c9c477;pointer-events:none
+}
+#app #control-panel #dock .phase .icon,#app #hud-top #menu,#app #dock .commit-split button:first-child,#app #map-actions #map-cancel{
+  display:grid;place-items:center;min-width:44px;min-height:44px;padding:0;color:#e6fff8;
+  border-radius:50%;border:0;box-shadow:none;
+  background:radial-gradient(circle at center,#163f43 48%,#062126 50%,#55847e 53%,transparent 55%);
+}
+#app #dock #phase-info .control-icon{width:20px}
+#app #dock #phase-label{line-height:1.25}
+#app.paired #dock #instruction{letter-spacing:-.035em}
+#app.paired #dock .pools{margin:2px 0;gap:6px}
+#app.paired #dock .pools .pool{
+  border:1px solid #478782;border-radius:15px;
+  background:radial-gradient(ellipse at 45% 100%,#0c5250,transparent 85%),#032e32;
+  box-shadow:inset 0 4px 8px #001419bf,inset 0 0 0 2px #001a2055,0 2px #8ccac51a;
+}
+#app.paired #dock .pools .pool .pool-tab{position:relative;display:grid;place-items:center;overflow:visible;line-height:1}
+#app.paired #dock .pool-tab span{
+  display:grid;place-items:center;width:31px;height:33px;border-radius:9px;
+  font:850 18px/1 system-ui;color:#c8ece2;
+  background:linear-gradient(#265655,#103639);border:1px solid #54837e;
+  box-shadow:inset 0 1px #b1ffec24,0 2px 2px #00161e;
+}
+#app.paired #dock .pool.chosen .pool-tab span{
+  background:linear-gradient(#acffe0,#57d7a3);border-color:#e1fff2;color:#043429;
+}
+#app.paired #dock .pool-tab .control-icon{
+  position:absolute;right:1px;top:0;width:18px;height:18px;stroke-width:3.5;
+  background:#088459;color:white;border:1px solid #9ef9cd;border-radius:50%;padding:1px
+}
+#app.paired #dock .pools .pool:is(.chosen,.drop-here){
+  border-color:#bcffdc;outline:1px solid #44dfad;outline-offset:0;
+  box-shadow:inset 0 0 16px #3ef29d47,0 0 7px #33ccad33;background:#10594e
+}
+#app.paired[data-phase=choose] #dock .pools:has(.chosen) .pool:not(.chosen){filter:saturate(.72) brightness(.81)}
+#app #dock .dice .die:not(.tile),#app .die:is(.travelling,.carried):not(.tile){
+  border:1px solid color-mix(in srgb,var(--die),white 55%);
+  background:radial-gradient(ellipse at 25% 0%,#ffffff57,transparent 48%),
+    linear-gradient(160deg,color-mix(in srgb,var(--die),white 12%),var(--die) 62%,color-mix(in srgb,var(--die),black 18%));
+  box-shadow:inset 0 2px 2px #fff8,inset 0 -3px 4px #0003,
+    0 3px color-mix(in srgb,var(--die),black 50%),0 5px 5px #0008;
+}
+#app #dock .dice .die.tile,#app .die:is(.travelling,.carried).tile{
+  background:linear-gradient(145deg,#435e86,#182c4d 68%,#14213e);
+  box-shadow:inset 0 0 0 2px #142642,inset 0 0 0 3px #fce6ad55,0 3px #0b1324,0 5px 5px #0008;
+}
+#app #dock .dice .die.tile>span:before,#app .die:is(.travelling,.carried).tile>span:before{display:block;content:"✦";color:#ffce5f;font-size:16px}
+#app #dock .dice .die.selected{outline:2px solid #ffdd8b;outline-offset:2px}
+#app #dock .dice .die:is([data-item=d4],[data-item=d2]){color:#392816;text-shadow:0 1px #fffd}
+#app #dock .dice .die.held{opacity:.26}
+#app #dock .dice .die:disabled:not(.selected){opacity:.48}
+#app #dock .rolling .dice .die:disabled{opacity:1}
+#app #dock .commit-split{grid-template-columns:44px 1fr;gap:9px;width:min(94%,370px);margin:10px auto 0}
+#app #dock .commit-split button:first-child,#app #map-actions #map-cancel{
+  background:linear-gradient(#20545a,#103339);border:1px solid #518482;
+  box-shadow:inset 0 1px #afffea35,0 3px #001317,0 4px 4px #0004
+}
+#app #dock .commit-split .primary,#app #map-actions #map-confirm{
+  display:flex;align-items:center;justify-content:center;gap:7px;letter-spacing:0;
+}
+#app #dock .primary .control-icon,#app #map-actions .primary .control-icon{width:19px;height:19px;stroke-width:2.5}
+#app #dock button.primary:enabled,#app #map-actions #map-confirm:enabled{
+  border-radius:15px;border:1px solid #9fffcd;
+  background:linear-gradient(#53e79b,#06ae68 44%,#069256 48%,#05864e);
+  box-shadow:inset 0 2px 2px #e4ffcfaa,inset 0 -2px 4px #49ff9166,0 3px #004b39,0 5px 6px #00181699;
+  text-shadow:0 2px 2px #004d36;transform:none
+}
+#app #dock .commit-split button.primary:disabled,#app #dock .commit-row button:disabled{
+  border-radius:14px;background:#133639;color:#acccc5;box-shadow:inset 0 2px 4px #0004;
+  border:1px solid #406663;opacity:1;filter:none;text-shadow:none
+}
+#app #next-picker{font-size:12px;color:#c0ddd6;padding-block:6px 2px}
+#app #control-panel #table-tools{border-color:var(--line);padding-top:5px}
+#app #control-panel #table-tools .board-strip button,#app #control-panel #table-tools .camera-controls:not([open]) summary{
+  background:linear-gradient(#19424877,#0b292e55);margin:0 2px;border-radius:11px;
+  box-shadow:inset 0 1px #a9f9ec20,0 2px #00191d;color:#ecf8ee
+}
+#app #table-tools details[open] button,#app #table-tools details[open] summary,
+#app #dock #action-area :is(#targets,#skip,#return-item,#cancel-preview,.choice-tools button){
+  border-radius:11px;clip-path:none;min-height:44px;padding:5px 8px;
+  border:1px solid #487874;box-shadow:inset 0 1px #b3fff51f,0 2px #00181d;
+  background:linear-gradient(#1d474a,#112f35);color:#e3f6ee;font:700 13px/1.2 system-ui
+}
+#app #dock #action-area #skip{background:none;box-shadow:none;color:#f6ceaa;border-color:#d7b48945}
+#app #control-panel #map-actions:not([hidden]){
+  border:1px solid #68c9ae;background:linear-gradient(135deg,#16483e,#052b32);
+  box-shadow:0 3px 6px #0005,inset 0 1px #9fffeed4;border-radius:15px;margin:5px 0
+}
+#app #map-actions b{font:800 14px/1.25 system-ui}
+#app #map-actions #map-confirm{gap:3px;font:800 14px/1.15 system-ui}
+#app #dock .placement-options{grid-template-columns:44px minmax(0,1fr) auto;gap:6px;padding:0;min-height:48px}
+#app #dock .start-toggle{
+  display:flex;align-items:center;justify-content:center;padding:3px 5px;gap:6px;border-radius:11px;
+  background:#062227;border:1px solid #49746c;color:#fff8e4;font:700 13px/1.15 system-ui;cursor:pointer
+}
+#app #dock .start-toggle.suggested{border-color:#efc272;box-shadow:inset 0 0 12px #ffd0611c}
+#app #dock .start-toggle:has(:checked){border-color:#72ecbe;background:#10463e}
+#app #dock .start-toggle input{
+  display:block;position:relative;appearance:none;width:38px;height:23px;border-radius:20px;
+  margin:0;background:#3b5257;border:1px solid #6b898a;box-shadow:inset 0 2px 4px #001c24
+}
+#app #dock .start-toggle input:after{
+  content:"";position:absolute;left:2px;top:2px;width:17px;height:17px;border-radius:50%;
+  background:linear-gradient(#fff,#badbd8);box-shadow:0 1px 3px #0009
+}
+#app #dock .start-toggle input:checked{background:#11a774}
+#app #dock .start-toggle input:checked:after{left:17px;background:#fff}
+#app #dock .start-toggle small{font:500 11px/1.2 system-ui;color:#c6e3d8}
+#app[data-effect=place] #dock :is(.dock-title,.resolve-dice,#turn-context,#flow-markers){display:none}
+#app[data-effect=place] #dock .target-line{min-height:24px;justify-content:center}
+#app[data-effect=place] #dock .commit-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px}
+#app[data-effect=place] #dock .commit-row #confirm:disabled{display:none}
+#app[data-effect=place] #control-panel:has(#map-actions:not([hidden])) #dock :is(.commit-row,.target-line,#targets,#status,#effect-path){display:none}
+#app #dock .resolve-dice{gap:10px;padding-block:8px}
+#app #dock .direct-choices button{border-radius:13px;border:1px solid #517876;box-shadow:inset 0 1px #d8fff22d,0 3px #041619}
+#app #dock .direct-choices button:enabled{background:linear-gradient(155deg,#235350,#0f3036)}
+#app #control-panel :is(button,summary):focus-visible{outline:3px solid #ffe6a6;outline-offset:1px}
+#app #control-panel :is(button:enabled,summary):active{filter:brightness(1.18)}
+@media(prefers-reduced-motion:no-preference){
+  html:not(.reduced-motion) #app #control-panel :is(button,summary){transition:transform .12s ease-out,filter .12s,box-shadow .12s}
+  html:not(.reduced-motion) #app #control-panel :is(button:enabled,summary):active{
+    transform:scale(.96) translateY(2px)!important;transition-duration:45ms;box-shadow:inset 0 2px 4px #0005!important
+  }
+  html:not(.reduced-motion) #app #dock .pool{transition:background-color .15s,filter .15s,box-shadow .15s}
+}
+@media(max-height:700px){
+  #app #control-panel #table-tools{padding-top:2px}
+  #app #dock .commit-split{margin-top:6px}
+  #app #next-picker{padding-block:4px 0}
+  #app.paired #dock .pools{gap:4px}
+}

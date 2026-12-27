@@ -1,0 +1,3 @@
+import * as R from '../src/rules.js';
+export function assignDefault(s){for(const e of s.elements)if(!s.pools.flat().includes(e.id))R.moveItem(s,e.id,['d0','d1','d2','tile'].includes(e.id)?0:1);}
+export async function assignBrowser(page){for(const id of ['d0','d1','d2','tile','d3','d4','d5']){const target=['d0','d1','d2','tile'].includes(id)?0:1,s=await page.evaluate(()=>JSON.parse(window.render_game_to_text())),pile=s.pools.findIndex(p=>p.includes(id));if(pile===target)continue;if(pile===-1){if(s.selected!==id)await page.locator(`[data-item="${id}"]`).click();await page.locator(`[data-pool="${target}"]`).click();}else await page.locator(`[data-item="${id}"]`).click();}}

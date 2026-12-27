@@ -1,0 +1,95 @@
+.scarlet,[data-leader=red]{--clan:#ff8a76}
+.azure,[data-leader=blue]{--clan:#68c8ff}
+.neutral{--clan:#bfcbc7}
+:is(#app,#sheet) .territory-name{color:var(--tint);font-weight:800;text-shadow:0 1px 2px #001119}
+#app #hud-top #players b .turn-tag{display:block;font:900 9px/1.3 system-ui;letter-spacing:.12em;color:#fff8dc}
+#app #hud-top #players .active{background:linear-gradient(90deg,#dc443932,transparent);border-bottom:2px solid #ff8065;border-radius:9px}
+#app #hud-top #players .active.blue{background:linear-gradient(-90deg,#2387d73d,transparent);border-color:#64c8ff}
+#app #hud-top #regions .region:is([data-leader=red],[data-leader=blue]){
+  box-shadow:inset 0 -3px var(--clan),inset 0 -14px 18px -12px var(--clan);
+}
+#app #regions .region[data-leader=red] .region-strength span:first-child,
+#app #regions .region[data-leader=blue] .region-strength span:last-child{text-decoration:underline;text-underline-offset:2px}
+#app #regions .region[data-leader=red] .region-reward span:first-child,
+#app #regions .region[data-leader=blue] .region-reward span:last-child{color:var(--clan)}
+#app #control-panel:has(details.camera-controls[open]) #dock{display:none}
+#app #control-panel #table-tools details[open] summary{display:none}
+#app #control-panel #table-tools details[open]>div{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:5px}
+#app #control-panel #table-tools details[open] button{
+  display:flex;align-items:center;justify-content:center;gap:3px;font-weight:800;
+  box-shadow:inset 0 1px #a6ffe144,0 3px #01181b;background:linear-gradient(155deg,#205457,#103339)
+}
+#app #control-panel #table-tools details[open] button small{font-size:12px}
+#app #control-panel #table-tools #camera-done{background:linear-gradient(#20bd83,#067b57);border-color:#69ffc0}
+#app #control-panel #table-tools #orbit-mode[aria-pressed=true]{background:#22644b}
+#app #control-panel:has(.triumph) #dock :is(.phase,#flow-markers,#turn-context,#coach,#status){display:none}
+#app #control-panel:has(.triumph){max-height:55dvh}
+#app #action-area:has(.triumph){display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#app #action-area:has(.triumph) :is(.triumph,#final-details){grid-column:1/-1;margin:0}
+#sheet[open]{background:linear-gradient(155deg,#10383e,#041d23 65%);border:1px solid #5e9a90;color:#fff6df;border-radius:20px}
+#sheet .sheet-head{background:#06282d;border-bottom:1px solid #58908a77}
+#sheet #sheet-title{font:800 20px/1.22 system-ui;color:#ffedc9;overflow-wrap:anywhere}
+#sheet :is(.tabs button,.land-line,.project-button,.reward-choices button){clip-path:none;border:1px solid #54858088;border-radius:11px;background:#0b3035;box-shadow:inset 0 1px #cffff615,0 2px 3px #001719}
+#sheet :is(.tabs,.reward-choices) button[aria-pressed=true]{border-color:#6af2c6;background:#195c51;color:#fff}
+#sheet .vault,#sheet .voyage{font:500 14px/1.45 system-ui;color:#cce2de}
+#sheet .vault header,#sheet .standing,#sheet .land-line{display:flex;align-items:center;gap:10px;margin:7px 0;width:100%;text-align:left}
+#sheet .vault header{padding-block:9px;border-bottom:2px solid var(--clan)}
+#sheet .vault header strong,#sheet .voyage strong{font:850 20px/1.1 system-ui;color:#ffedc8}
+#sheet .vault header b{margin-left:auto;font-size:16px;color:#ffdc87}
+#sheet .art,.triumph .art{display:block;flex:none;background-image:var(--pact-art);background-repeat:no-repeat;height:34px;mask-image:radial-gradient(ellipse,#000 55%,transparent 78%)}
+#sheet .vault small,#sheet .voyage small{display:block;font:600 12px/1.35 system-ui;color:#b9d3d1}
+#sheet .gems{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:16px 0}
+#sheet .gems span{display:grid;place-items:center;padding:6px 0;border-radius:12px;background:#011b20;box-shadow:inset 0 3px 5px #0006;color:#adcbc5}
+#sheet .gems i{font:28px/1 Georgia;color:#416065}
+#sheet .gems .taken{background:#244844;color:#fff2c5}
+#sheet .gems .taken i,#sheet .gems .upcoming i{color:#ffcb54;text-shadow:0 1px 9px #ffae3566}
+#sheet .gems .upcoming{outline:2px solid #ffcf76;color:#ffda87}
+.metrics,.tally{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.metrics>div,.standing,.tally{padding:10px 6px;background:#042226;border-radius:10px;text-align:center}
+#sheet .standing b,#sheet .land-line span:last-child b,.tally b{color:var(--clan);overflow-wrap:anywhere}
+#sheet .standing b{flex:1}
+#sheet .land-line{padding:10px;border-left:3px solid var(--tint)}
+#sheet .land-line .art{height:24px}
+#sheet .land-line span:last-child{margin-left:auto;text-align:right;max-width:38%}
+#sheet .land-line span:first-of-type{font-size:13px}
+#sheet .land-line span:first-of-type b{color:var(--tint)}
+#sheet .voyage h2{margin:18px 0 6px;color:#ffebc4;font:750 16px system-ui}
+#sheet .voyage summary{padding:15px 0;color:#fff;cursor:pointer}
+#sheet .tally{margin:4px 0;text-align:right}
+#sheet .tally>span{text-align:left}
+#sheet .tally:has(+h2){font-size:18px;background:#265450}
+#app #dock .project-choices>button{width:168px;min-height:124px;padding:10px}
+:is(#sheet,#app) .power-card{display:grid;gap:6px;width:100%;font:600 13px system-ui;text-align:left}
+.power-card>div{display:flex;align-items:center;gap:5px}
+.power-card i{font:800 19px/1 system-ui;color:#ffd070}
+.power-card strong{color:#a3f9d8;font-size:12px;line-height:1.25}
+.power-card .crates i{color:#648985}
+.power-card .crates .filled{color:#ffd068;text-shadow:0 0 6px #e78b4a55}
+.power-card .crates small{margin-left:auto}
+#sheet .project:has(.power-card){display:grid;gap:7px;width:100%;padding:12px;margin:8px 0}
+#app .card-hint{border-left:3px solid #efbe62;padding:6px 10px;background:#0a222e;font:600 12px/1.4 system-ui;color:#ffe8ab;border-radius:6px}
+:is(#sheet,#app) .triumph{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:4px 12px;text-align:left;padding:12px 16px;border-radius:18px;border:1px solid #e6be78;background:radial-gradient(ellipse at left,color-mix(in srgb,var(--clan) 36%,#08272f),#071d25 86%);box-shadow:inset 0 1px #ffe5b66e,0 4px 9px #0004}
+:is(#sheet,#app) .triumph .art{height:65px}
+:is(#sheet,#app) .triumph h2{font:900 23px/1.1 system-ui;color:var(--clan);margin:2px 0;overflow-wrap:anywhere}
+:is(#sheet,#app) .triumph strong{font:900 24px/1.1 system-ui;color:#fff3d4}
+:is(#sheet,#app) .triumph small{font:800 12px system-ui;letter-spacing:.1em;color:#ffdc86}
+:is(#sheet,#app) .triumph p{grid-column:1/-1;margin:3px 0;font:500 13px/1.35 system-ui}
+@media(prefers-reduced-motion:no-preference){
+  html:not(.reduced-motion) :is(#sheet-body>.voyage,#sheet-body>.vault,#app .card-hint,#app .camera-controls[open]>div){animation:unfurl .23s ease-out}
+  html:not(.reduced-motion) .triumph .art{animation:ascend .68s cubic-bezier(.17,.8,.25,1.35)}
+  html:not(.reduced-motion) #sheet .gems .upcoming{animation:gleam 1s ease-in-out 2 alternate}
+}
+@keyframes unfurl{from{opacity:.4;transform:translateY(8px)}}
+@keyframes ascend{from{opacity:0;transform:translateY(15px) scale(.45) rotate(-12deg)}}
+@keyframes gleam{to{box-shadow:0 0 14px #ffc85c99}}
+#room-status{font:700 12px/1.4 system-ui;color:#8df4ce;text-align:center;background:#0a383a;overflow-wrap:anywhere}
+#app.waiting #room-status{color:#ffdc94}
+#app.waiting #action-area{opacity:.64}
+.room-key{display:block;font:800 22px/2 monospace;letter-spacing:.09em;text-align:center;color:#ffdb94;user-select:all}
+#sheet #room-error{color:#ffc8ae}
+#app #hud-top #regions .region[data-leader]{position:relative}
+#app #hud-top #regions .region:is([data-leader=red],[data-leader=blue])::after{
+  content:"";position:absolute;top:4px;right:4px;width:7px;height:7px;
+  background:var(--clan);border:1px solid #fff9;border-radius:50%;box-shadow:0 1px 3px #001718;
+}
+#app #hud-top #regions .region[data-leader=blue]::after{transform:rotate(45deg);border-radius:1px}
