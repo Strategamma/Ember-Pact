@@ -19,7 +19,7 @@ try{
   await click('#home-settings');await page.locator('#nickname').fill('QA Ash');await click('#save-name');assert.match(await page.locator('#home-greeting').innerText(),/QA Ash/);
   await click('#home-learn');await click('#begin-tutorial');await page.waitForFunction(()=>!document.querySelector('#roll').disabled);assert.match(await page.locator('#tip-title').innerText(),/LESSON 1\/7/);await check('tutorial');
   await click('#roll');await page.waitForFunction(()=>JSON.parse(window.render_game_to_text()).phase==='split'&&!document.querySelector('.assignment-source.rolling'));
-  assert.match(await page.locator('#tip-title').innerText(),/LESSON 2\/7/);await assignBrowser(page);assert(await page.locator('#lock').isEnabled());await check('split');
+  assert.match(await page.locator('#tip-title').innerText(),/LESSON 2\/7/);await visible('.dice-lesson-grid');assert.equal(await page.locator('.dice-lesson-grid article').count(),6);assert.match(await page.locator('#sheet-body').innerText(),/One bonus decree every round/);await check('dice-guide');await click('#resume-game');await assignBrowser(page);assert(await page.locator('#lock').isEnabled());await check('split');
   await click('#lock');if(await page.locator('#accept-choice').isVisible())await click('#accept-choice');assert.equal((await get()).phase,'choose');await check('choose');
   await click('#pool-1');await click('#choose');assert.equal((await get()).phase,'resolve');await visible('#item-d3');await check('resolve');
   await click('#item-d3');await click('#targets');await click('[data-hex="14:1"]');await visible('#map-confirm');const before=await get();await click('#map-cancel');assert.equal((await get()).preview,null);assert.deepEqual((await get()).board,before.board);
