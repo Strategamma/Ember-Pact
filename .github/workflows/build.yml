@@ -29,6 +29,7 @@ jobs:
           trap 'kill "$server_pid" || true' EXIT
           curl -fsS --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:5192/healthz
           node tests/game-night-browser.mjs
+          GAME_URL=http://127.0.0.1:5192/ node tests/release-ui-browser.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: ember-pact-web

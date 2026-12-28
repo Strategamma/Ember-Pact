@@ -81,3 +81,22 @@ body #home-shell #home-install[hidden]{display:none}
 #sheet.treasure-sheet .power-card .seal-icon[data-glyph=spark]{--spell:#e0b3ff}
 #sheet .sheet-head h1{min-width:0;overflow-wrap:break-word;line-height:1.15}
 #sheet .chooser-handoff .primary{width:100%;margin-top:10px}
+
+/* A near-square card may grow when a reward wraps on narrow phones.
+   Do not use smaller lettering or clip the progress/reward line. */
+#sheet.treasure-sheet .project-choices button{min-height:156px;aspect-ratio:1;align-self:stretch}
+#sheet .power-grid .spell:not([open]) summary{min-height:146px;aspect-ratio:1;padding:9px 6px}
+#sheet.treasure-sheet .power-card>small{line-height:1.2}
+#sheet .power-grid .spell .cost{flex:none}
+
+/* The body of the dice lesson scrolls independently. Keep its primary
+   action within reach throughout the tutorial, including short landscape. */
+#sheet[open]:has(.dice-lesson-scroll){display:flex;flex-direction:column;overflow:hidden;max-height:85dvh}
+#sheet[open]:has(.dice-lesson-scroll) .sheet-head{flex:none}
+#sheet[open]:has(.dice-lesson-scroll) #sheet-body{display:flex;flex:1;flex-direction:column;min-height:0;overflow:hidden}
+#sheet .dice-lesson-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 3px 8px;scroll-padding-block:8px}
+#sheet:has(.dice-lesson-scroll) #resume-game{flex:none;margin:8px 0 0;min-height:48px}
+
+/* Events without a map target are readable log records, not disabled buttons. */
+#sheet .move-row.static-move{background:linear-gradient(145deg,#132b32,#0b222a);border:1px solid #526b6d;border-left:3px solid var(--clan);border-radius:6px;box-shadow:inset 0 1px #ffffff12;color:#e0ece7;cursor:default}
+#sheet .static-move b{color:var(--clan)}

@@ -844,9 +844,10 @@ function showReplay(move){
 function historyRow(m,index){
   const change=Array.isArray(m.change)&&m.change.length===2?m.change.map((n,i)=>n&&Number.isFinite(n)?
     `<i class="${i?'azure':'scarlet'}">${i?'Blue':'Red'} ${n>0?'+':''}${n}</i>`:'').join(''):'';
-  return `<button class="move-row ${m.actor?'azure':'scarlet'}" data-replay="${index}" ${m.cells.length?'':'disabled'}>
+  const locatable=m.cells.length>0,tag=locatable?'button':'div';
+  return `<${tag} class="move-row ${m.actor?'azure':'scarlet'}${locatable?'':' static-move'}" ${locatable?'data-replay="'+index+'"':''}>
     <small>R${m.round}</small><span><b>${esc(player(m.actor))}</b> ${esc(m.text)}
-    ${change?'<span class="swing-line">'+change+' projected</span>':''}</span>${m.cells.length?'◎':''}</button>`;
+    ${change?'<span class="swing-line">'+change+' projected</span>':''}</span>${locatable?'◎':''}</${tag}>`;
 }
 function historySheet(p=journalSeat()){
   const entries=(state.activity||[]).map(historyRow).reverse().join('');
@@ -877,7 +878,7 @@ function settings(){
     <p>Your preferences stay on this device.</p>`);
 }
 function showDiceLesson(){
-  modal('Meet your dice',diceLesson(state)+btn('resume-game',state.phase==='split'?'START SPLITTING':'BACK TO PILES','primary'));
+  modal('Meet your dice','<div class="dice-lesson-scroll">'+diceLesson(state)+'</div>'+btn('resume-game',state.phase==='split'?'START SPLITTING':'BACK TO PILES','primary'));
 }
 function learn(){modal('Learn to play',tutorialIntro(ready));}
 function startTutorial(){
