@@ -6,7 +6,7 @@ try{
  const base=process.env.GAME_URL||'http://127.0.0.1:5192/';
  const [a,b]=await Promise.all([390,320].map(async width=>{
   const p=await browser.newPage({viewport:{width,height:width===320?568:844},hasTouch:true});
-  p.setDefaultTimeout(30000);p.on('pageerror',e=>{errors.push(e.message);console.error(e.message);});
+  p.setDefaultTimeout(60000);p.on('pageerror',e=>{errors.push(e.message);console.error(e.message);});
   return p;
  }));
  await a.goto(base+'#play');
@@ -42,10 +42,14 @@ try{
  await peer.locator('#room-status').filter({hasText:'sorting dice'}).waitFor();
  await turn.tap('#lock');
  await peer.locator('#room-status').filter({hasText:'Your turn'}).waitFor();
+ // Release both WebGL contexts before independent offline startup on CI.
+ await Promise.all([a.close(),b.close()]);
  const solo=await browser.newPage({viewport:{width:390,height:844},hasTouch:true});
+ solo.setDefaultTimeout(90000);
+ solo.on('requestfailed',req=>console.log('Offline test request failed:',req.url(),req.failure()?.errorText));
  solo.on('pageerror',e=>errors.push(e.message));
  await solo.goto((process.env.GAME_URL||'http://127.0.0.1:5192/')+'#play');
- await solo.getByText(/Game files cached/).waitFor();
+ await solo.getByText(/Game files cached/).waitFor({timeout:90000});
  assert.equal(await solo.locator('#play-records').count(),0);
  await solo.context().setOffline(true);
  await solo.reload();
