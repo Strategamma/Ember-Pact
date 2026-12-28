@@ -13,6 +13,6 @@ services:
       - key: ROOMS_ONLY
         value: "true"
       - key: ALLOWED_ORIGINS
-        value: https://decadenceinc.com,https://www.decadenceinc.com
+        value: https://decadenceinc.com,https://www.decadenceinc.com,https://strategamma.github.io
       - key: ROOM_DB
         value: /tmp/ember-rooms.sqlite
