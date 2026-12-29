@@ -85,9 +85,10 @@ body #home-shell #home-install[hidden]{display:none}
 /* A near-square card may grow when a reward wraps on narrow phones.
    Do not use smaller lettering or clip the progress/reward line. */
 #sheet.treasure-sheet .project-choices button{min-height:156px;aspect-ratio:1;align-self:stretch}
-#sheet .power-grid .spell:not([open]) summary{min-height:146px;aspect-ratio:1;padding:9px 6px}
+#sheet .power-grid .spell:not([open]) summary{width:100%;max-width:100%;min-width:0;min-height:146px;aspect-ratio:1;padding:9px 6px}
 #sheet.treasure-sheet .power-card>small{line-height:1.2}
 #sheet .power-grid .spell .cost{flex:none}
+#sheet .power-grid .spell-name{min-width:0;max-width:100%;overflow-wrap:anywhere}
 
 /* The body of the dice lesson scrolls independently. Keep its primary
    action within reach throughout the tutorial, including short landscape. */
